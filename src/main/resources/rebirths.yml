@@ -1,0 +1,4 @@
+rebirths:
+  max: 50
+  reset-level: true
+  reward-multiplier: 1.25

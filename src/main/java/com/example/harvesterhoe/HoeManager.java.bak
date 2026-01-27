@@ -1,0 +1,208 @@
+package com.example.harvesterhoe;
+
+import org.bukkit.ChatColor;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class HoeManager {
+
+    private static NamespacedKey HOE_KEY;
+    private static NamespacedKey PRESTIGE_KEY;
+    private static NamespacedKey PRESTIGE_XP_KEY;
+    private static NamespacedKey LEVEL_KEY;
+    private static NamespacedKey XP_KEY;
+    private static NamespacedKey REBIRTH_KEY;
+
+    public static void init(JavaPlugin plugin) {
+        HOE_KEY = new NamespacedKey(plugin, "harvester_hoe");
+        PRESTIGE_KEY = new NamespacedKey(plugin, "hoe_prestige");
+        PRESTIGE_XP_KEY = new NamespacedKey(plugin, "hoe_prestige_xp");
+        LEVEL_KEY = new NamespacedKey(plugin, "farming_level");
+        XP_KEY = new NamespacedKey(plugin, "farming_xp");
+        REBIRTH_KEY = new NamespacedKey(plugin, "farming_rebirth");
+    }
+
+    public static boolean isCustomHoe(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return false;
+        return item.getItemMeta().getPersistentDataContainer()
+                .has(HOE_KEY, PersistentDataType.BYTE);
+    }
+
+    // ================= PRESTIGE =================
+    public static int getPrestige(ItemStack hoe) {
+        if (hoe == null || !hoe.hasItemMeta()) return 0;
+        return hoe.getItemMeta().getPersistentDataContainer()
+                .getOrDefault(PRESTIGE_KEY, PersistentDataType.INTEGER, 0);
+    }
+
+    public static double getPrestigeXP(ItemStack hoe) {
+        if (hoe == null || !hoe.hasItemMeta()) return 0D;
+        return hoe.getItemMeta().getPersistentDataContainer()
+                .getOrDefault(PRESTIGE_XP_KEY, PersistentDataType.DOUBLE, 0D);
+    }
+
+    public static void setPrestige(ItemStack hoe, int prestige) {
+        if (hoe == null || !hoe.hasItemMeta()) return;
+        ItemMeta meta = hoe.getItemMeta();
+        meta.getPersistentDataContainer().set(PRESTIGE_KEY, PersistentDataType.INTEGER, prestige);
+        hoe.setItemMeta(meta);
+        updateLore(hoe);
+    }
+
+    public static void setPrestigeXP(ItemStack hoe, double xp) {
+        if (hoe == null || !hoe.hasItemMeta()) return;
+        ItemMeta meta = hoe.getItemMeta();
+        meta.getPersistentDataContainer().set(PRESTIGE_XP_KEY, PersistentDataType.DOUBLE, xp);
+        hoe.setItemMeta(meta);
+        updateLore(hoe);
+    }
+
+    public static void addPrestigeXP(ItemStack hoe, double xp) {
+        setPrestigeXP(hoe, getPrestigeXP(hoe) + xp);
+    }
+
+    public static void resetPrestigeXP(ItemStack hoe) {
+        setPrestigeXP(hoe, 0D);
+    }
+
+    // ================= FARMING XP / LEVEL =================
+    public static int getLevel(ItemStack hoe) {
+        if (!hoe.hasItemMeta()) return 1;
+        ItemMeta meta = hoe.getItemMeta();
+        return meta.getPersistentDataContainer().getOrDefault(LEVEL_KEY, PersistentDataType.INTEGER, 1);
+    }
+
+    public static void setLevel(ItemStack hoe, int level) {
+        if (!hoe.hasItemMeta()) return;
+        ItemMeta meta = hoe.getItemMeta();
+        meta.getPersistentDataContainer().set(LEVEL_KEY, PersistentDataType.INTEGER, level);
+        hoe.setItemMeta(meta);
+    }
+
+    public static double getXP(ItemStack hoe) {
+        if (!hoe.hasItemMeta()) return 0;
+        ItemMeta meta = hoe.getItemMeta();
+        return meta.getPersistentDataContainer().getOrDefault(XP_KEY, PersistentDataType.DOUBLE, 0.0);
+    }
+
+    public static void setXP(ItemStack hoe, double xp) {
+        if (!hoe.hasItemMeta()) return;
+        ItemMeta meta = hoe.getItemMeta();
+        meta.getPersistentDataContainer().set(XP_KEY, PersistentDataType.DOUBLE, xp);
+        hoe.setItemMeta(meta);
+    }
+
+    // Add farming XP properly
+    public static void addFarmingXP(ItemStack hoe, double xp) {
+        setXP(hoe, getXP(hoe) + xp);
+    }
+
+    public static int getRebirth(ItemStack hoe) {
+        if (!hoe.hasItemMeta()) return 0;
+        ItemMeta meta = hoe.getItemMeta();
+        return meta.getPersistentDataContainer().getOrDefault(REBIRTH_KEY, PersistentDataType.INTEGER, 0);
+    }
+
+    public static void setRebirth(ItemStack hoe, int rebirth) {
+        if (!hoe.hasItemMeta()) return;
+        ItemMeta meta = hoe.getItemMeta();
+        meta.getPersistentDataContainer().set(REBIRTH_KEY, PersistentDataType.INTEGER, rebirth);
+        hoe.setItemMeta(meta);
+    }
+
+    public static double getXPNeeded(int level) {
+        return 175 + (level - 1) * 50;
+    }
+
+    // ================= LORE =================
+    public static void updateLore(ItemStack hoe) {
+        if (hoe == null || !hoe.hasItemMeta()) return;
+
+        ItemMeta meta = hoe.getItemMeta();
+        List<String> lore = new ArrayList<>();
+        HarvesterHoe plugin = HarvesterHoe.getInstance();
+
+        int prestige = getPrestige(hoe);
+        double currentPrestigeXP = getPrestigeXP(hoe);
+        int level = getLevel(hoe);
+        int rebirth = getRebirth(hoe);
+        double farmingXP = getXP(hoe);
+        double xpNeeded = getXPNeeded(level);
+
+        String nextKey = "prestige.requirements.prestige" + (prestige + 1) + ".xp";
+        boolean maxPrestige = !plugin.getConfig().contains(nextKey);
+        double requiredXP = maxPrestige ? 0 : plugin.getConfig().getDouble(nextKey);
+
+        lore.add(ChatColor.GRAY + "" + ChatColor.STRIKETHROUGH + "----------------------------------------------");
+        lore.add(ChatColor.GOLD + "" + ChatColor.BOLD + "? "
+                + ChatColor.YELLOW + "" + ChatColor.BOLD + "Harvester Hoe "
+                + ChatColor.GOLD + "" + ChatColor.BOLD + "?");
+        lore.add("");
+
+        lore.add(ChatColor.BLUE + "" + ChatColor.BOLD + "Level: " + ChatColor.AQUA + level);
+        lore.add(ChatColor.BLUE + "" + ChatColor.BOLD + "Rebirth: " + ChatColor.AQUA + rebirth);
+        lore.add(ChatColor.BLUE + "" + ChatColor.BOLD + "Farming XP: " + ChatColor.AQUA + EssenceManager.formatAbbreviated(farmingXP)
+                + ChatColor.GRAY + "/" + ChatColor.AQUA + EssenceManager.formatAbbreviated(xpNeeded));
+        lore.add("");
+
+        lore.add(ChatColor.GOLD + "" + ChatColor.BOLD + "ENCHANTS:");
+        boolean hasEnchant = false;
+        for (CustomEnchant ce : CustomEnchant.values()) {
+            int lvl = EnchantUtil.getEnchantLevel(hoe, ce);
+            if (lvl > 0) {
+                hasEnchant = true;
+                lore.add(ChatColor.GRAY + "- "
+                        + EnchantConfig.getDisplay(plugin, ce.name().toLowerCase())
+                        + " " + ChatColor.WHITE + lvl
+                        + ChatColor.GRAY + "/"
+                        + ChatColor.WHITE + EnchantConfig.getMaxLevel(plugin, ce.name().toLowerCase()));
+            }
+        }
+        if (!hasEnchant) lore.add(ChatColor.GRAY + "None yet!");
+        lore.add("");
+
+        lore.add(ChatColor.GOLD + "Prestige: " + ChatColor.AQUA + prestige);
+        lore.add(ChatColor.GOLD + "Prestige XP: "
+                + (maxPrestige
+                ? ChatColor.AQUA + "" + ChatColor.BOLD + "MAX"
+                : ChatColor.AQUA + EssenceManager.formatAbbreviated(currentPrestigeXP)
+                + ChatColor.GRAY + "/"
+                + ChatColor.AQUA + EssenceManager.formatAbbreviated(requiredXP)));
+
+        lore.add(ChatColor.GRAY + "" + ChatColor.STRIKETHROUGH + "----------------------------------------------");
+        lore.add(ChatColor.DARK_GRAY + "" + ChatColor.ITALIC + "Upgraded with love! <3");
+
+        meta.setLore(lore);
+        hoe.setItemMeta(meta);
+    }
+
+    // ================= HOE CREATION =================
+    public static ItemStack createBaseHoe(JavaPlugin plugin) {
+        if (HOE_KEY == null) init(plugin);
+
+        ItemStack hoe = new ItemStack(Material.DIAMOND_HOE);
+        ItemMeta meta = hoe.getItemMeta();
+        if (meta == null) return hoe;
+
+        meta.setDisplayName(ChatColor.GOLD + "" + ChatColor.BOLD + "Harvester Hoe");
+        meta.getPersistentDataContainer().set(HOE_KEY, PersistentDataType.BYTE, (byte) 1);
+        meta.getPersistentDataContainer().set(PRESTIGE_KEY, PersistentDataType.INTEGER, 0);
+        meta.getPersistentDataContainer().set(PRESTIGE_XP_KEY, PersistentDataType.DOUBLE, 0D);
+        meta.getPersistentDataContainer().set(LEVEL_KEY, PersistentDataType.INTEGER, 1);
+        meta.getPersistentDataContainer().set(XP_KEY, PersistentDataType.DOUBLE, 0D);
+        meta.getPersistentDataContainer().set(REBIRTH_KEY, PersistentDataType.INTEGER, 0);
+        meta.setUnbreakable(true);
+
+        hoe.setItemMeta(meta);
+        updateLore(hoe);
+
+        return hoe;
+    }
+}

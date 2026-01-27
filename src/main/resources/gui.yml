@@ -1,0 +1,22 @@
+upgrade-gui:
+    title: "&6✦ Harvester Hoe Upgrades ✦"
+    hoe-slot: 4
+    prestige-slot: 3
+    enchant-slots: [11, 12, 13, 14, 15, 31, 21, 22, 23, 24, 25, 26]
+    icons:
+        autosell: GOLD_INGOT
+        fortune: DIAMOND
+        crops_booster: WHEAT
+        essence_finder: NETHER_STAR
+        key_finder: TRIPWIRE_HOOK
+        money_booster: EMERALD
+        essence_booster: POTION
+        enchant_proc_booster: ENCHANTED_BOOK
+        airstrike: LIGHTNING_ROD
+    prestige:
+        display: "&6&lPrestige Hoe"
+        lore:
+            - "&7Increase your hoe's prestige!"
+            - "&7Gain better crop access."
+            - ""
+            - "&eClick to Prestige!"

@@ -1,0 +1,4 @@
+bossbar:
+  enabled: true
+  color: BLUE
+  style: SEGMENTED_10

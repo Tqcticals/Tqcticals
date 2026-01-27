@@ -1,0 +1,198 @@
+settings:
+    crop-regrowth-delay: 5 # In seconds
+
+    autosell:
+        enabled: true
+        interval: 1 # In seconds
+        message: "&aAutosold for &b+{essence} Essence &7(&e+${money}&7)"
+
+prestige:
+    requirements:
+        prestige1:
+            xp: 1000
+        prestige2:
+            xp: 2000
+        prestige3:
+            xp: 3000
+        prestige4:
+            xp: 4000
+        prestige5:
+            xp: 5000
+
+
+
+# Supported crops (add more as needed!)
+crop-drops:
+    wheat:
+        min-prestige: 0
+        min: 1
+        max: 4
+        essence: 2.0
+        money: 1.5
+        xp: 100
+    carrots:
+        min-prestige: 2
+        min: 1
+        max: 2
+        essence: 2.5
+        money: 2.0
+        xp: 4
+    potatoes:
+        min-prestige: 5
+        min: 1
+        max: 2
+        essence: 2.2
+        money: 1.8
+        xp: 8
+    beetroots:
+        min-prestige: 8
+        min: 1
+        max: 2
+        essence: 3.0
+        money: 2.5
+        xp: 16
+    nether_wart:
+        min-prestige: 10
+        min: 1
+        max: 2
+        essence: 3.0
+        money: 2.5
+        xp: 32
+    torchflower:
+        min-prestige: 15
+        min: 1
+        max: 1
+        essence: 10.0
+        money: 0.0
+        xp: 50
+
+enchants:
+    autosell:
+        display: "Auto Sell"
+        max-level: 1
+        cost:
+            base: 1000
+            per-level: 0
+        proc:
+            enabled: true
+
+    fortune:
+        display: "Fortune"
+        max-level: 1000
+        cost:
+            base: 100
+            per-level: 100
+        proc:
+            enabled: true
+        effects:
+            bonus-per-level: 0.02
+
+    crops_booster:
+        display: "Crops Booster"
+        max-level: 750
+        cost:
+            base: 75
+            per-level: 150
+        proc:
+            enabled: true
+            base-chance: 0.005      # 2%
+            per-level-chance: 0.002 # +0.2% per level
+            max-chance: 0.01        # 35% maximum
+        effects:
+            bonus-base: 0
+            bonus-per-level: 0      # Not used, but included for consistency
+            extra-multiplier: 0.2   # +50% more drops
+        message: "&cCrops Booster proc! &7(+{extra} crops)"
+        particles: "HAPPY_VILLAGER"
+
+    essence_finder:
+        display: "Essence Finder"
+        max-level: 100
+        cost:
+            base: 75
+            per-level: 150
+        proc:
+            enabled: true
+            base-chance: 0.005
+            per-level-chance: 0.0002
+            max-chance: 0.01
+        effects:
+            bonus-base: 100.0
+            bonus-per-level: 50.0
+        message: "&dEssence Finder proc! &7(+{bonus} Essence)"
+        sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+        particles: "VILLAGER_HAPPY"
+
+    key_finder:
+        display: "Key Finder"
+        max-level: 500
+        cost:
+            base: 150
+            per-level: 75
+        proc:
+            enabled: true
+            base-chance: 0.0008
+            per-level-chance: 0.0007
+            max-chance: 0.002
+        command: "crates key give {player} stter_crate_key 1"
+        message: "&dKey Finder proc! &7(+1 Key!)"
+
+    money_booster:
+        display: "Money Booster"
+        max-level: 2000
+        cost:
+            base: 75
+            per-level: 150
+        proc:
+            enabled: true
+        effects:
+            money-mult-per-level: 0.0005
+
+    essence_booster:
+        display: "Essence Booster"
+        max-level: 2000
+        cost:
+            base: 75
+            per-level: 150
+        proc:
+            enabled: true
+        effects:
+            essence-mult-per-level: 0.0005
+
+    enchant_proc_booster:
+        display: "Proc Booster"
+        max-level: 300
+        cost:
+            base: 150
+            per-level: 150
+        proc:
+            enabled: true
+
+    airstrike:
+        display: "AirStrike"
+        max-level: 250
+        cost:
+            base: 500
+            per-level: 1000
+        proc:
+            enabled: true
+            base-chance: 0.0005       # 1%
+            per-level-chance: 0.0008 # +0.04% per level
+            max-chance: 0.008        # 10% max
+        effects:
+            bonus-base: 500.0
+            bonus-per-level: 800.0
+        message: "&cAirStrike proc! &7(+{bonus} Essence)"
+        lightning: true
+        sound: "ENTITY_LIGHTNING_BOLT_THUNDER"
+        particles: "SMOKE_LARGE"
+
+levels:
+  base-max-level: 100
+  max-level-per-rebirth: 25
+
+rebirth:
+  money-reward: 100000
+  message: "&6&lREBIRTH! &eYou are now Rebirth &b%rebirth%"
+  max-level-message: "&dYou reached max level! Use &f/rebirth &dto continue."
+

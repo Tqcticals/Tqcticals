@@ -1,0 +1,77 @@
+package com.example.harvesterhoe;
+
+import org.bukkit.Bukkit;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarStyle;
+import org.bukkit.boss.BossBar;
+import org.bukkit.ChatColor;
+import org.bukkit.entity.Player;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+public class BossBarUtil {
+    private static final Map<UUID, BossBar> xpBars = new HashMap<>();
+    private static final Map<UUID, BossBar> tempBars = new HashMap<>();
+
+    public static void showTempBossBar(Player player, String message, BarColor color, int durationTicks) {
+        UUID uuid = player.getUniqueId();
+
+        // Don’t remove the level xp bar when showing temporary
+        BossBar temp = tempBars.get(uuid);
+        if (temp != null) {
+            temp.removeAll();
+            tempBars.remove(uuid);
+        }
+
+        BossBar bar = Bukkit.createBossBar(message, color, BarStyle.SOLID);
+        bar.addPlayer(player);
+
+        tempBars.put(uuid, bar);
+
+        // Show for a longer time (100 ticks = 5 sec)
+        Bukkit.getScheduler().runTaskLater(HarvesterHoe.getInstance(), () -> {
+            bar.removeAll();
+            tempBars.remove(uuid);
+        }, Math.max(durationTicks, 100L));
+    }
+
+
+    // ðŸ”µ PERSISTENT XP/LEVEL bossbar (always visible and updates)
+    public static void setXPBar(Player player, int level, double xp, double xpNeeded, int rebirth) {
+        UUID uuid = player.getUniqueId();
+
+        BossBar bar = xpBars.get(uuid);
+        double progress = xpNeeded <= 0 ? 1.0 : Math.min(1.0, xp / xpNeeded);
+
+        String title =
+                ChatColor.AQUA + "Level " + ChatColor.BOLD + level +
+                        ChatColor.GRAY + " | " +
+                        ChatColor.LIGHT_PURPLE + "Rebirth " + ChatColor.BOLD + rebirth +
+                        ChatColor.GRAY + " | " +
+                        ChatColor.GREEN + EssenceManager.formatAbbreviated(xp) +
+                        ChatColor.GRAY + "/" +
+                        ChatColor.GREEN + EssenceManager.formatAbbreviated(xpNeeded) +
+                        ChatColor.GREEN + " XP";
+
+        if (bar == null) {
+            bar = Bukkit.createBossBar(title, BarColor.BLUE, BarStyle.SOLID);
+            xpBars.put(uuid, bar);
+            bar.addPlayer(player);
+        } else {
+            bar.setTitle(title);
+        }
+        bar.setProgress(progress);
+        bar.setVisible(true); // ensure it's always shown
+    }
+
+    public static void removeXPBar(Player player) {
+        UUID uuid = player.getUniqueId();
+        if (xpBars.containsKey(uuid)) {
+            xpBars.get(uuid).removeAll();
+            xpBars.remove(uuid);
+        }
+    }
+}
+

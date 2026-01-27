@@ -1,0 +1,92 @@
+name: HarvesterHoe
+main: com.example.harvesterhoe.HarvesterHoe
+version: 1.0
+api-version: 1.21
+
+depend: [PlaceholderAPI]
+softdepend: [Vault, PlaceholderAPI]
+
+commands:
+  givehoe:
+    description: Gives a Harvester Hoe
+    usage: /givehoe <player>
+  essence:
+    description: Essence command
+    usage: /essence [give <player> <amount>]
+  essencetop:
+    description: Shows top essence players
+  hoeprestige:
+    description: Allows use of /hoeprestige
+    permission: hoe.prestige
+    default: op
+  hoeadmin:
+    description: Admin commands for Harvester Hoe
+    usage: /hoeadmin <resetessence|setessence> <player> [amount]
+    permission: harvesterhoe.admin
+    permission-message: You do not have permission.
+  petgive:
+    description: Gives a pet to a player
+    usage: /petgive <player> <pet>
+    permission: harvesterhoe.pets.give
+  petshop:
+    description: Opens the Pet Shop GUI
+    usage: /petshop
+    permission: pet.shop
+  petshopreset:
+    description: Reset a player's pet shop unlocks
+    usage: /petshopreset <player>
+    permission: petshop.admin
+  farm:
+    description: Main farm command
+    usage: /farm
+  givecropxp:
+    description: Gives crop XP/rewards for fake crops
+    usage: /givecropxp <player> <croptype>
+    permission: givecropxp.use
+  givepickaxe:
+    description: Gives the player a custom mining pickaxe
+    usage: /givepickaxe <player>
+    permission: harvesterhoe.pickaxe.give
+  resetpickaxe:
+    description: Resets a player's miner pickaxe
+    usage: /resetpickaxe <player>
+    permission: harvesterhoe.admin
+    permission-message: You do not have permission.
+  pets:
+    description: Open the Pets menu
+    usage: /pets
+    aliases:
+      - pet
+  giveessencegen:
+    usage: /giveessencegen <player> <level>
+    description: Give a player an Essence Generator
+    permission: harvesterhoe.giveessencegen
+
+permissions:
+  harvesterhoe.essence.give:
+    description: Allows giving essence to players
+    default: op
+  harvesterhoe.essence.take:
+    description: Allows taking essence from players
+    default: op
+  harvesterhoe.pets.give:
+    description: Allows giving pets to players
+    default: op
+  harvesterhoe.admin:
+    description: Allows admin commands
+    default: op
+  pet.shop:
+    description: Opens the Pet Shop GUI
+    default: true
+  petshop.admin:
+    description: Allows resetting other players' petshop
+    default: op
+  hoe.prestige:
+    description: Allows use of /hoeprestige
+    default: op
+  harvesterhoe.pickaxe.give:
+    description: Allows use of /givepickaxe
+    default: op
+  givecropxp.use:
+    description: Allows use of /givecropxp
+    default: op
