@@ -71,7 +71,7 @@ notification and the mod's reconnect loop, with no application-level heartbeat t
 **TLS is the same TLS.** `wss://` is HTTPS underneath, so certificate handling and modern cipher
 suites come from the JDK.
 
-**Zero mod dependencies.** Java 11+ ships `java.net.http.WebSocket`, so the mod needs no bundled
+**Zero mod dependencies.** Java 11+ ships `java.net.http.WebSocket` (the mod runs on 25), so it needs no bundled
 WebSocket library at all — no jar-in-jar, nothing to clash with another mod. The bot uses
 Java-WebSocket (140 KB, no transitive dependencies) purely because the JDK ships a client but not a
 server.
@@ -265,9 +265,9 @@ cap. Screenshots are the only payload large enough to need it.
 | **`Credentials`** | Client id and key, in their own file so `mcmonitor.json` can be shared in a bug report safely. |
 | **`StatusCollector`** | Builds the status snapshot. **The privacy enforcement point**: a field whose switch is off is left null — never collected, never sent. Everything it reads is client-side state the player can already see. |
 | **`InventoryCollector`** | Text-only inventory. Display name, count, durability. **Never touches item NBT/component data** — it is player-controlled, large, and unnecessary. Entry count is capped. |
-| **`ScreenshotService`** | Reads Minecraft's framebuffer on the render thread (tiny critical section), then scales and encodes on a worker so no frame is dropped. PNG first, JPEG fallback, then one halved retry, then a clear refusal. Four independent gates before any capture happens. |
+| **`ScreenshotService`** | Reads Minecraft's render target via the callback-based `Screenshot.takeScreenshot`, copies the pixels out immediately, then scales and encodes on a worker so no frame is dropped. PNG first, JPEG fallback, then one halved retry, then a clear refusal. Four independent gates before any capture happens. Pixels are copied rather than written with `NativeImage.writeToFile`, so a screenshot never touches disk. |
 | **`EventTracker`** | Derives dimension change, death, respawn and low-health crossings by diffing every 5 ticks. Tracks world presence even while monitoring is off so switching it on mid-session does not fire a spurious transition. |
-| **`MonitorHud`** | The on-screen indicator. Rendered every HUD frame; **cannot be hidden while monitoring is active** — the config flag is ignored in that state. |
+| **`MonitorHud`** | The on-screen indicator. A `HudElement` registered *last* in the HUD element list, so no vanilla element can cover it; **cannot be hidden while monitoring is active** — the config flag is ignored in that state. (Minecraft 26.x removed Fabric's old `HudRenderCallback`; overlays are now registered elements that draw onto a `GuiGraphicsExtractor`.) |
 | **`Notifier`** | In-game chat lines for every transition. Client-side only; nothing is ever sent to the Minecraft server, and the mod never speaks as the player. |
 | **`McMonitorCommand`** | The `/mcmonitor` client command. Brigadier handles it locally, so a pairing code typed here never reaches the Minecraft server's log. |
 | **`Versions`** | Mod and Minecraft versions from the Fabric loader, with a safe fallback. |

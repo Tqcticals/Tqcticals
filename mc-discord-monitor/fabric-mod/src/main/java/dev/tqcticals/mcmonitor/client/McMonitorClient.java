@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import dev.tqcticals.mcmonitor.client.collect.InventoryCollector;
 import dev.tqcticals.mcmonitor.client.collect.ScreenshotService;
 import dev.tqcticals.mcmonitor.client.collect.StatusCollector;
+import dev.tqcticals.mcmonitor.client.collect.Versions;
 import dev.tqcticals.mcmonitor.client.command.McMonitorCommand;
 import dev.tqcticals.mcmonitor.client.config.ConfigManager;
 import dev.tqcticals.mcmonitor.client.config.ModConfig;
@@ -21,9 +22,10 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.text.Text;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -101,9 +103,11 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
                 this::isMonitoringEnabled,
                 () -> connection != null && connection.isAuthenticated(),
                 this::areScreenshotsActive);
-        // Signature note: on 1.21.x the callback receives (DrawContext, RenderTickCounter). On
-        // 1.20.x it is (DrawContext, float tickDelta) -- see the compatibility table in the README.
-        HudRenderCallback.EVENT.register((context, tickCounter) -> hud.render(context));
+        // Minecraft 26.x replaced the old immediate-mode HUD hook: Fabric API no longer has
+        // HudRenderCallback, and an overlay is instead a HudElement registered in the HUD element
+        // list. addLast puts the indicator on top of every vanilla element, so nothing can cover it.
+        HudElementRegistry.addLast(
+                Identifier.fromNamespaceAndPath(Versions.MOD_ID, "monitor_indicator"), hud);
     }
 
     private void registerLifecycle() {
@@ -137,7 +141,7 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
             if (!isMonitoringEnabled() || !Boolean.TRUE.equals(config().privacy.shareChat)) {
                 return;
             }
-            String senderName = sender != null ? sender.getName() : null;
+            String senderName = sender != null ? sender.name() : null;
             sendChat(senderName, message, "player");
         });
 
@@ -158,8 +162,8 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
             if (!isMonitoringEnabled() || !Boolean.TRUE.equals(config().privacy.shareOutgoingChat)) {
                 return;
             }
-            MinecraftClient client = MinecraftClient.getInstance();
-            String username = client.player == null ? "me" : client.player.getGameProfile().getName();
+            Minecraft client = Minecraft.getInstance();
+            String username = client.player == null ? "me" : client.player.getGameProfile().name();
             Payloads.Chat chat = new Payloads.Chat();
             chat.sender = username;
             chat.message = truncate(message);
@@ -172,7 +176,7 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
 
     // ---- tick --------------------------------------------------------------------------------
 
-    private void onClientTick(MinecraftClient client) {
+    private void onClientTick(Minecraft client) {
         if (connection == null || !connection.isAuthenticated()) {
             return;
         }
@@ -208,7 +212,7 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
 
     // ---- outbound ----------------------------------------------------------------------------
 
-    private void sendStatus(MinecraftClient client) {
+    private void sendStatus(Minecraft client) {
         try {
             Payloads.Status status = statusCollector.collect(client, config(), isMonitoringEnabled());
             status.screenshotIntervalSeconds = areScreenshotsActive() ? screenshotIntervalSeconds : 0;
@@ -218,7 +222,7 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
         }
     }
 
-    private void sendChat(String sender, Text message, String kind) {
+    private void sendChat(String sender, Component message, String kind) {
         Payloads.Chat chat = new Payloads.Chat();
         chat.sender = sender;
         chat.message = truncate(message.getString());
@@ -242,7 +246,7 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
     }
 
     private void captureAndSend(String reason) {
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
         screenshots.capture(client, config(), isMonitoringEnabled(), reason)
                 .whenComplete((shot, error) -> {
                     if (error != null) {
@@ -262,7 +266,7 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
         Notifier.info("Connected to the Discord bot"
                 + (monitoringEnabled ? " — monitoring is ACTIVE." : " — monitoring is off."));
         // Send one snapshot straight away so Discord is not blank until the first interval.
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
         client.execute(() -> {
             if (isMonitoringEnabled()) {
                 sendStatus(client);
@@ -344,7 +348,7 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
     public void onCommand(Envelope request) {
         String command = request.data.has("command") && request.data.get("command").isJsonPrimitive()
                 ? request.data.get("command").getAsString() : "";
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
 
         // Commands that need game state must run on the client thread.
         switch (command) {
@@ -366,7 +370,7 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
             case Protocol.Command.DISCONNECT -> {
                 respondOk(request, "disconnecting");
                 Notifier.important("Discord asked this client to disconnect.");
-                MinecraftClient.getInstance().execute(() -> connection.stop("requested from Discord"));
+                Minecraft.getInstance().execute(() -> connection.stop("requested from Discord"));
             }
             case Protocol.Command.REVOKE -> {
                 respondOk(request, "revoked");
@@ -382,7 +386,7 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
         }
     }
 
-    private void handleScreenshotRequest(Envelope request, MinecraftClient client) {
+    private void handleScreenshotRequest(Envelope request, Minecraft client) {
         screenshots.capture(client, config(), isMonitoringEnabled(), "requested")
                 .whenComplete((shot, error) -> {
                     if (error != null) {
@@ -548,8 +552,8 @@ public final class McMonitorClient implements ClientModInitializer, ConnectionLi
             return false;
         }
         String lower = message.toLowerCase(Locale.ROOT);
-        MinecraftClient client = MinecraftClient.getInstance();
-        String username = client.player == null ? null : client.player.getGameProfile().getName();
+        Minecraft client = Minecraft.getInstance();
+        String username = client.player == null ? null : client.player.getGameProfile().name();
         if (username != null && !username.equalsIgnoreCase(sender)
                 && lower.contains(username.toLowerCase(Locale.ROOT))) {
             return true;

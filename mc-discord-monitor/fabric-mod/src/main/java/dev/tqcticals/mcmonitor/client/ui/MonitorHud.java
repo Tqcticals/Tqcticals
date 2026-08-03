@@ -1,9 +1,11 @@
 package dev.tqcticals.mcmonitor.client.ui;
 
 import dev.tqcticals.mcmonitor.client.config.ModConfig;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.text.Text;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
 
 import java.util.function.Supplier;
 
@@ -18,8 +20,13 @@ import java.util.function.Supplier;
  * <p>The indicator can be moved, but it cannot be switched off while monitoring is enabled: the
  * config flag is ignored in that case. A monitoring tool that can hide itself is a surveillance
  * tool, which is exactly what this project is not.
+ *
+ * <p><b>Version note.</b> Minecraft 26.x replaced the old immediate-mode HUD hook. Fabric API no
+ * longer has {@code HudRenderCallback}; a HUD overlay is now a {@link HudElement} registered with
+ * {@code HudElementRegistry}, and the draw surface is {@link GuiGraphicsExtractor} rather than the
+ * old {@code DrawContext}/{@code GuiGraphics}.
  */
-public final class MonitorHud {
+public final class MonitorHud implements HudElement {
 
     private static final int PADDING = 4;
     private static final int LINE_HEIGHT = 10;
@@ -27,6 +34,7 @@ public final class MonitorHud {
     private static final int COLOR_ACTIVE = 0xFFFF5555;
     private static final int COLOR_CAMERA = 0xFFFFAA00;
     private static final int COLOR_IDLE = 0xFFAAAAAA;
+    private static final int COLOR_SUBTEXT = 0xFFCCCCCC;
     private static final int COLOR_BACKDROP = 0x90000000;
 
     private final Supplier<ModConfig> configSupplier;
@@ -44,10 +52,10 @@ public final class MonitorHud {
         this.screenshotsActive = screenshotsActive;
     }
 
-    /** Registered against Fabric's HUD render callback. */
-    public void render(DrawContext context) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client == null || client.textRenderer == null) {
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor context, DeltaTracker deltaTracker) {
+        Minecraft client = Minecraft.getInstance();
+        if (client == null || client.font == null) {
             return;
         }
         ModConfig config = configSupplier.get();
@@ -64,10 +72,9 @@ public final class MonitorHud {
         String primary;
         int color;
         if (active) {
-            primary = Boolean.TRUE.equals(screenshotsActive.get())
-                    ? "● MONITORED  📷"
-                    : "● MONITORED";
-            color = Boolean.TRUE.equals(screenshotsActive.get()) ? COLOR_CAMERA : COLOR_ACTIVE;
+            boolean camera = Boolean.TRUE.equals(screenshotsActive.get());
+            primary = camera ? "● MONITORED  📷" : "● MONITORED";
+            color = camera ? COLOR_CAMERA : COLOR_ACTIVE;
         } else {
             primary = "○ monitor idle";
             color = COLOR_IDLE;
@@ -76,10 +83,9 @@ public final class MonitorHud {
         String secondary = Boolean.TRUE.equals(connected.get())
                 ? "linked to Discord" : "not connected";
 
-        int screenWidth = context.getScaledWindowWidth();
-        int screenHeight = context.getScaledWindowHeight();
-        int textWidth = Math.max(client.textRenderer.getWidth(primary),
-                client.textRenderer.getWidth(secondary));
+        int screenWidth = context.guiWidth();
+        int screenHeight = context.guiHeight();
+        int textWidth = Math.max(client.font.width(primary), client.font.width(secondary));
         int boxWidth = textWidth + PADDING * 2;
         int boxHeight = LINE_HEIGHT * 2 + PADDING * 2 - 2;
 
@@ -105,9 +111,8 @@ public final class MonitorHud {
         }
 
         context.fill(x, y, x + boxWidth, y + boxHeight, COLOR_BACKDROP);
-        context.drawTextWithShadow(client.textRenderer, Text.literal(primary),
-                x + PADDING, y + PADDING, color);
-        context.drawTextWithShadow(client.textRenderer, Text.literal(secondary),
-                x + PADDING, y + PADDING + LINE_HEIGHT, 0xFFCCCCCC);
+        context.text(client.font, Component.literal(primary), x + PADDING, y + PADDING, color);
+        context.text(client.font, Component.literal(secondary),
+                x + PADDING, y + PADDING + LINE_HEIGHT, COLOR_SUBTEXT);
     }
 }

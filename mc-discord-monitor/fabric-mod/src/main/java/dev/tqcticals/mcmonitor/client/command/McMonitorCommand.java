@@ -6,11 +6,11 @@ import dev.tqcticals.mcmonitor.client.McMonitorClient;
 import dev.tqcticals.mcmonitor.client.config.ModConfig;
 import dev.tqcticals.mcmonitor.client.net.MonitorConnection;
 import dev.tqcticals.mcmonitor.client.protocol.Payloads;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 /**
  * The in-game {@code /mcmonitor} command.
@@ -41,57 +41,57 @@ public final class McMonitorCommand {
     }
 
     private static LiteralArgumentBuilder<FabricClientCommandSource> build(McMonitorClient mod) {
-        return ClientCommandManager.literal("mcmonitor")
+        return ClientCommands.literal("mcmonitor")
                 .executes(context -> {
                     showStatus(context.getSource(), mod);
                     return 1;
                 })
-                .then(ClientCommandManager.literal("status")
+                .then(ClientCommands.literal("status")
                         .executes(context -> {
                             showStatus(context.getSource(), mod);
                             return 1;
                         }))
-                .then(ClientCommandManager.literal("connect")
-                        .then(ClientCommandManager.argument("url", StringArgumentType.greedyString())
+                .then(ClientCommands.literal("connect")
+                        .then(ClientCommands.argument("url", StringArgumentType.greedyString())
                                 .executes(context -> {
                                     String url = StringArgumentType.getString(context, "url").trim();
                                     return connect(context.getSource(), mod, url);
                                 })))
-                .then(ClientCommandManager.literal("pair")
-                        .then(ClientCommandManager.argument("code", StringArgumentType.greedyString())
+                .then(ClientCommands.literal("pair")
+                        .then(ClientCommands.argument("code", StringArgumentType.greedyString())
                                 .executes(context -> {
                                     String code = StringArgumentType.getString(context, "code").trim();
                                     return pair(context.getSource(), mod, code);
                                 })))
-                .then(ClientCommandManager.literal("unpair")
+                .then(ClientCommands.literal("unpair")
                         .executes(context -> {
                             mod.unpair();
                             feedback(context.getSource(),
-                                    "Credentials deleted. This client is no longer paired.", Formatting.YELLOW);
+                                    "Credentials deleted. This client is no longer paired.", ChatFormatting.YELLOW);
                             return 1;
                         }))
-                .then(ClientCommandManager.literal("reconnect")
+                .then(ClientCommands.literal("reconnect")
                         .executes(context -> {
                             mod.connection().reconnectNow();
-                            feedback(context.getSource(), "Reconnecting…", Formatting.GRAY);
+                            feedback(context.getSource(), "Reconnecting…", ChatFormatting.GRAY);
                             return 1;
                         }))
-                .then(ClientCommandManager.literal("disconnect")
+                .then(ClientCommands.literal("disconnect")
                         .executes(context -> {
                             mod.disconnect("disconnected in game");
                             feedback(context.getSource(),
-                                    "Disconnected from the Discord bot.", Formatting.YELLOW);
+                                    "Disconnected from the Discord bot.", ChatFormatting.YELLOW);
                             return 1;
                         }))
-                .then(ClientCommandManager.literal("screenshots")
-                        .then(ClientCommandManager.literal("on")
+                .then(ClientCommands.literal("screenshots")
+                        .then(ClientCommands.literal("on")
                                 .executes(context -> setScreenshots(context.getSource(), mod, true)))
-                        .then(ClientCommandManager.literal("off")
+                        .then(ClientCommands.literal("off")
                                 .executes(context -> setScreenshots(context.getSource(), mod, false))))
-                .then(ClientCommandManager.literal("reload")
+                .then(ClientCommands.literal("reload")
                         .executes(context -> {
                             mod.reloadConfig();
-                            feedback(context.getSource(), "Configuration reloaded from disk.", Formatting.GRAY);
+                            feedback(context.getSource(), "Configuration reloaded from disk.", ChatFormatting.GRAY);
                             return 1;
                         }))
                 .then(buildPrivacy(mod));
@@ -100,16 +100,16 @@ public final class McMonitorCommand {
     /** {@code /mcmonitor privacy <key> <true|false>} with one literal per valid key. */
     private static LiteralArgumentBuilder<FabricClientCommandSource> buildPrivacy(McMonitorClient mod) {
         LiteralArgumentBuilder<FabricClientCommandSource> privacy =
-                ClientCommandManager.literal("privacy")
+                ClientCommands.literal("privacy")
                         .executes(context -> {
                             showPrivacy(context.getSource(), mod.config());
                             return 1;
                         });
         for (String key : Payloads.Privacy.KEYS) {
-            privacy = privacy.then(ClientCommandManager.literal(key)
-                    .then(ClientCommandManager.literal("true")
+            privacy = privacy.then(ClientCommands.literal(key)
+                    .then(ClientCommands.literal("true")
                             .executes(context -> setPrivacy(context.getSource(), mod, key, true)))
-                    .then(ClientCommandManager.literal("false")
+                    .then(ClientCommands.literal("false")
                             .executes(context -> setPrivacy(context.getSource(), mod, key, false))));
         }
         return privacy;
@@ -120,15 +120,15 @@ public final class McMonitorCommand {
     private static int connect(FabricClientCommandSource source, McMonitorClient mod, String url) {
         if (!url.startsWith("ws://") && !url.startsWith("wss://")) {
             feedback(source, "The URL must start with wss:// (or ws:// for 127.0.0.1 only).",
-                    Formatting.RED);
+                    ChatFormatting.RED);
             return 0;
         }
         if (url.length() > 200) {
-            feedback(source, "That URL is unreasonably long.", Formatting.RED);
+            feedback(source, "That URL is unreasonably long.", ChatFormatting.RED);
             return 0;
         }
         mod.setServerUrl(url);
-        feedback(source, "Bot URL set to " + url + ". Connecting…", Formatting.GRAY);
+        feedback(source, "Bot URL set to " + url + ". Connecting…", ChatFormatting.GRAY);
         return 1;
     }
 
@@ -136,16 +136,16 @@ public final class McMonitorCommand {
         String cleaned = code.replaceAll("[^A-Za-z0-9-]", "");
         if (cleaned.length() < 4 || cleaned.length() > 32) {
             feedback(source, "That does not look like a pairing code. Run /pair new in Discord.",
-                    Formatting.RED);
+                    ChatFormatting.RED);
             return 0;
         }
         if (!mod.config().hasServerUrl()) {
             feedback(source, "Set the bot URL first: /mcmonitor connect wss://host:port",
-                    Formatting.RED);
+                    ChatFormatting.RED);
             return 0;
         }
         mod.connection().pairWith(cleaned);
-        feedback(source, "Pairing… watch for a confirmation message.", Formatting.GRAY);
+        feedback(source, "Pairing… watch for a confirmation message.", ChatFormatting.GRAY);
         return 1;
     }
 
@@ -156,7 +156,7 @@ public final class McMonitorCommand {
                         ? "Screenshots are now allowed. They still only happen when Discord asks and the "
                         + "shareScreenshots switch is on."
                         : "Screenshots are now blocked on this machine. Discord cannot re-enable them.",
-                allow ? Formatting.YELLOW : Formatting.GREEN);
+                allow ? ChatFormatting.YELLOW : ChatFormatting.GREEN);
         return 1;
     }
 
@@ -164,11 +164,11 @@ public final class McMonitorCommand {
                                   String key, boolean value) {
         boolean ok = mod.setPrivacy(key, value);
         if (!ok) {
-            feedback(source, "Unknown privacy key: " + key, Formatting.RED);
+            feedback(source, "Unknown privacy key: " + key, ChatFormatting.RED);
             return 0;
         }
         feedback(source, key + " -> " + (value ? "shared" : "not shared"),
-                value ? Formatting.YELLOW : Formatting.GREEN);
+                value ? ChatFormatting.YELLOW : ChatFormatting.GREEN);
         return 1;
     }
 
@@ -178,26 +178,26 @@ public final class McMonitorCommand {
         ModConfig config = mod.config();
         MonitorConnection connection = mod.connection();
 
-        feedback(source, "── Minecraft client monitor ──", Formatting.DARK_AQUA);
+        feedback(source, "── Minecraft client monitor ──", ChatFormatting.DARK_AQUA);
         feedback(source, "Connection: " + connection.state()
                 + (connection.clientId() == null ? "" : " (" + connection.clientId() + ")"),
-                connection.isAuthenticated() ? Formatting.GREEN : Formatting.GRAY);
+                connection.isAuthenticated() ? ChatFormatting.GREEN : ChatFormatting.GRAY);
         feedback(source, "Bot URL: " + (config.hasServerUrl() ? config.serverUrl : "not set"),
-                Formatting.GRAY);
+                ChatFormatting.GRAY);
         feedback(source, "Monitoring: " + (mod.isMonitoringEnabled() ? "ENABLED" : "disabled"),
-                mod.isMonitoringEnabled() ? Formatting.RED : Formatting.GREEN);
+                mod.isMonitoringEnabled() ? ChatFormatting.RED : ChatFormatting.GREEN);
         feedback(source, "Screenshots: " + (config.allowScreenshots
                         ? "allowed locally, interval " + mod.screenshotIntervalSeconds() + "s"
                         : "blocked locally"),
-                config.allowScreenshots ? Formatting.YELLOW : Formatting.GREEN);
+                config.allowScreenshots ? ChatFormatting.YELLOW : ChatFormatting.GREEN);
         if (connection.lastError() != null) {
-            feedback(source, "Last error: " + connection.lastError(), Formatting.RED);
+            feedback(source, "Last error: " + connection.lastError(), ChatFormatting.RED);
         }
-        feedback(source, "Run /mcmonitor privacy to see what may be shared.", Formatting.DARK_GRAY);
+        feedback(source, "Run /mcmonitor privacy to see what may be shared.", ChatFormatting.DARK_GRAY);
     }
 
     private static void showPrivacy(FabricClientCommandSource source, ModConfig config) {
-        feedback(source, "── Privacy switches (local, authoritative) ──", Formatting.DARK_AQUA);
+        feedback(source, "── Privacy switches (local, authoritative) ──", ChatFormatting.DARK_AQUA);
         Payloads.Privacy privacy = config.privacy;
         line(source, "shareCoordinates", privacy.shareCoordinates);
         line(source, "shareDimension", privacy.shareDimension);
@@ -212,15 +212,15 @@ public final class McMonitorCommand {
         line(source, "shareChat", privacy.shareChat);
         line(source, "shareOutgoingChat", privacy.shareOutgoingChat);
         line(source, "shareScreenshots", privacy.shareScreenshots);
-        feedback(source, "Change with /mcmonitor privacy <key> <true|false>", Formatting.DARK_GRAY);
+        feedback(source, "Change with /mcmonitor privacy <key> <true|false>", ChatFormatting.DARK_GRAY);
     }
 
     private static void line(FabricClientCommandSource source, String key, Boolean value) {
         boolean on = Boolean.TRUE.equals(value);
-        feedback(source, (on ? "  [on ] " : "  [off] ") + key, on ? Formatting.YELLOW : Formatting.GREEN);
+        feedback(source, (on ? "  [on ] " : "  [off] ") + key, on ? ChatFormatting.YELLOW : ChatFormatting.GREEN);
     }
 
-    private static void feedback(FabricClientCommandSource source, String message, Formatting formatting) {
-        source.sendFeedback(Text.literal(message).formatted(formatting));
+    private static void feedback(FabricClientCommandSource source, String message, ChatFormatting formatting) {
+        source.sendFeedback(Component.literal(message).withStyle(formatting));
     }
 }

@@ -9,4 +9,10 @@ pluginManagement {
     }
 }
 
+plugins {
+    // Lets Gradle download the JDK the toolchain asks for, so building does not require a
+    // hand-installed JDK 25. Minecraft 26.1.2 needs Java 25.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.9.0'
+}
+
 rootProject.name = 'mcmonitor'

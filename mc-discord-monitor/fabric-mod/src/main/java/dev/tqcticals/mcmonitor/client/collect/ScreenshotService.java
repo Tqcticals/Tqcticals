@@ -1,10 +1,10 @@
 package dev.tqcticals.mcmonitor.client.collect;
 
+import com.mojang.blaze3d.platform.NativeImage;
 import dev.tqcticals.mcmonitor.client.config.ModConfig;
 import dev.tqcticals.mcmonitor.client.protocol.Payloads;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.texture.NativeImage;
-import net.minecraft.client.util.ScreenshotRecorder;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,7 +16,6 @@ import javax.imageio.stream.MemoryCacheImageOutputStream;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Base64;
@@ -29,10 +28,10 @@ import java.util.concurrent.Executors;
  * Captures and encodes screenshots of the Minecraft window.
  *
  * <h2>What is captured</h2>
- * The image comes from {@link ScreenshotRecorder#takeScreenshot(net.minecraft.client.gl.Framebuffer)},
- * which reads Minecraft's own render target. That is the same pixel data as pressing F2. It is
- * structurally incapable of capturing anything else: not the desktop, not another window, not an
- * overlay drawn by a different program. There is no screen-capture API anywhere in this mod.
+ * The image comes from {@link Screenshot#takeScreenshot}, which reads Minecraft's own render
+ * target. That is the same pixel data as pressing F2. It is structurally incapable of capturing
+ * anything else: not the desktop, not another window, not an overlay drawn by a different program.
+ * There is no screen-capture API anywhere in this mod.
  *
  * <h2>Gates</h2>
  * A capture happens only when all of these hold:
@@ -45,9 +44,15 @@ import java.util.concurrent.Executors;
  * </ol>
  *
  * <h2>Threading</h2>
- * Reading the framebuffer must happen on the render thread, so capture is scheduled with
- * {@code client.execute}. Scaling and PNG/JPEG encoding are comparatively slow, so they are moved
- * to a single background thread -- doing them inline would drop frames every interval.
+ * On Minecraft 26.x {@code Screenshot.takeScreenshot} is callback-based: it schedules a read of the
+ * render target and hands the resulting {@link NativeImage} to a consumer. Pixels are copied out
+ * there and then, and the comparatively slow scaling and PNG/JPEG encoding are moved to a single
+ * background thread -- doing them inline would drop frames every interval.
+ *
+ * <h2>Why pixels are copied rather than written to disk</h2>
+ * {@code NativeImage} can write a PNG straight to a file, but that would put a picture of the game
+ * on disk on every interval. Copying the pixel array and encoding in memory means a screenshot
+ * exists only in RAM and in the message sent to the bot.
  */
 public final class ScreenshotService {
 
@@ -70,13 +75,17 @@ public final class ScreenshotService {
         }
     }
 
+    /** A plain copy of the captured pixels, decoupled from the native image's lifetime. */
+    private record Pixels(int[] argb, int width, int height) {
+    }
+
     /**
      * Captures a screenshot.
      *
      * @param reason {@code "interval"} or {@code "requested"}
      * @return a future completing with the encoded payload, or failing with {@link RefusedException}
      */
-    public CompletableFuture<Payloads.Screenshot> capture(MinecraftClient client,
+    public CompletableFuture<Payloads.Screenshot> capture(Minecraft client,
                                                           ModConfig config,
                                                           boolean monitoringEnabled,
                                                           String reason) {
@@ -102,38 +111,43 @@ public final class ScreenshotService {
                             + "s to go."));
         }
 
-        CompletableFuture<byte[]> raw = new CompletableFuture<>();
-        // Grab the framebuffer on the render thread and nothing else -- keep this step tiny.
+        CompletableFuture<Pixels> raw = new CompletableFuture<>();
+        // Ask for the framebuffer on the render thread and do nothing there but copy pixels out.
         client.execute(() -> {
             try {
-                if (client.getFramebuffer() == null) {
+                if (client.getMainRenderTarget() == null) {
                     raw.completeExceptionally(new RefusedException("The game window is not rendering."));
                     return;
                 }
-                try (NativeImage image = ScreenshotRecorder.takeScreenshot(client.getFramebuffer())) {
-                    raw.complete(image.getBytes());
-                }
-            } catch (IOException | RuntimeException ex) {
+                Screenshot.takeScreenshot(client.getMainRenderTarget(), image -> {
+                    try {
+                        raw.complete(new Pixels(image.makePixelArray(), image.getWidth(), image.getHeight()));
+                    } catch (RuntimeException ex) {
+                        raw.completeExceptionally(new RefusedException(
+                                "Could not read the captured image: " + ex.getClass().getSimpleName()));
+                    } finally {
+                        image.close();
+                    }
+                });
+            } catch (RuntimeException ex) {
                 raw.completeExceptionally(new RefusedException(
                         "Could not read the game's framebuffer: " + ex.getClass().getSimpleName()));
             }
         });
 
         lastCaptureMs = now;
-        return raw.thenApplyAsync(pngBytes -> encode(pngBytes, config, reason), encoder);
+        return raw.thenApplyAsync(pixels -> encode(pixels, config, reason), encoder);
     }
 
-    /** Scales and re-encodes, falling back to JPEG when a PNG would be too large. */
-    private Payloads.Screenshot encode(byte[] originalPng, ModConfig config, String reason) {
-        BufferedImage image;
-        try {
-            image = ImageIO.read(new ByteArrayInputStream(originalPng));
-        } catch (IOException ex) {
-            throw new RefusedException("The captured image could not be decoded.");
+    /** Scales and encodes, falling back to JPEG when a PNG would be too large. */
+    private Payloads.Screenshot encode(Pixels pixels, ModConfig config, String reason) {
+        if (pixels.width() <= 0 || pixels.height() <= 0
+                || pixels.argb().length < pixels.width() * pixels.height()) {
+            throw new RefusedException("The captured image was empty.");
         }
-        if (image == null) {
-            throw new RefusedException("The captured image could not be decoded.");
-        }
+
+        BufferedImage image = new BufferedImage(pixels.width(), pixels.height(), BufferedImage.TYPE_INT_RGB);
+        image.setRGB(0, 0, pixels.width(), pixels.height(), pixels.argb(), 0, pixels.width());
 
         BufferedImage scaled = downscale(image, config.maxScreenshotDimension);
 
@@ -142,10 +156,7 @@ public final class ScreenshotService {
         String format = "png";
         if (encoded == null || encoded.length > config.maxScreenshotBytes) {
             byte[] jpeg = writeJpeg(scaled, config.jpegQuality);
-            if (jpeg != null && jpeg.length <= config.maxScreenshotBytes) {
-                encoded = jpeg;
-                format = "jpeg";
-            } else if (jpeg != null && (encoded == null || jpeg.length < encoded.length)) {
+            if (jpeg != null && (encoded == null || jpeg.length < encoded.length)) {
                 encoded = jpeg;
                 format = "jpeg";
             }

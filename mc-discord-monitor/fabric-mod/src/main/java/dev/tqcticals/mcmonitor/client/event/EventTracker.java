@@ -2,10 +2,10 @@ package dev.tqcticals.mcmonitor.client.event;
 
 import dev.tqcticals.mcmonitor.client.config.ModConfig;
 import dev.tqcticals.mcmonitor.client.protocol.Payloads;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.screen.DeathScreen;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.world.ClientWorld;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.DeathScreen;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.multiplayer.ClientLevel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,14 +40,14 @@ public final class EventTracker {
     }
 
     /** Called every client tick. Cheap: does real work only every {@value #CHECK_INTERVAL_TICKS} ticks. */
-    public void tick(MinecraftClient client, ModConfig config, boolean monitoringEnabled) {
+    public void tick(Minecraft client, ModConfig config, boolean monitoringEnabled) {
         if (++tickCounter < CHECK_INTERVAL_TICKS) {
             return;
         }
         tickCounter = 0;
 
-        ClientPlayerEntity player = client.player;
-        ClientWorld world = client.world;
+        LocalPlayer player = client.player;
+        ClientLevel world = client.level;
 
         // Track world presence even while monitoring is off, so switching it on mid-session does
         // not immediately fire a spurious "changed dimension".
@@ -61,8 +61,8 @@ public final class EventTracker {
         }
         lastHadWorld = true;
 
-        String dimension = world.getRegistryKey().getValue().toString();
-        boolean dead = player.isDead() || client.currentScreen instanceof DeathScreen;
+        String dimension = world.dimension().identifier().toString();
+        boolean dead = player.isDeadOrDying() || client.screen instanceof DeathScreen;
         boolean lowHealth = player.getHealth() > 0 && player.getHealth() <= config.lowHealthThreshold;
 
         List<Payloads.Event> events = new ArrayList<>(2);
@@ -102,17 +102,17 @@ public final class EventTracker {
     }
 
     /** Emits a join event. Called from Fabric's connection callback. */
-    public void onJoinedServer(MinecraftClient client, ModConfig config, boolean monitoringEnabled) {
+    public void onJoinedServer(Minecraft client, ModConfig config, boolean monitoringEnabled) {
         reset();
         if (!monitoringEnabled) {
             return;
         }
         Payloads.Event event = base("joined_server");
         if (Boolean.TRUE.equals(config.privacy.shareServerAddress)) {
-            var server = client.getCurrentServerEntry();
+            var server = client.getCurrentServer();
             event.detail = server != null
-                    ? "Joined " + server.address + "."
-                    : (client.isInSingleplayer() ? "Opened a singleplayer world." : "Joined a world.");
+                    ? "Joined " + server.ip + "."
+                    : (client.hasSingleplayerServer() ? "Opened a singleplayer world." : "Joined a world.");
         } else {
             event.detail = "Joined a world.";
         }
@@ -143,10 +143,10 @@ public final class EventTracker {
         return event;
     }
 
-    private static String deathDetail(ClientPlayerEntity player, ModConfig config) {
+    private static String deathDetail(LocalPlayer player, ModConfig config) {
         StringBuilder sb = new StringBuilder("Died");
-        if (Boolean.TRUE.equals(config.privacy.shareDimension) && player.getWorld() != null) {
-            sb.append(" in ").append(friendly(player.getWorld().getRegistryKey().getValue().toString()));
+        if (Boolean.TRUE.equals(config.privacy.shareDimension) && player.level() != null) {
+            sb.append(" in ").append(friendly(player.level().dimension().identifier().toString()));
         }
         if (Boolean.TRUE.equals(config.privacy.shareCoordinates)) {
             sb.append(String.format(" at %.0f, %.0f, %.0f", player.getX(), player.getY(), player.getZ()));

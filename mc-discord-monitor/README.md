@@ -10,8 +10,14 @@ Two independent Gradle projects:
 | `discord-bot/` | JDA 5 bot + embedded WebSocket server | `mcmonitor-bot-1.0.0.jar` (fat jar) |
 | `fabric-mod/` | Client-side Fabric mod | `mcmonitor-1.0.0.jar` |
 
-**Build target:** Minecraft **1.21.1**, Fabric Loader 0.16.9, Java **21**, JDA 5.3.0.
-Retarget by editing `fabric-mod/gradle.properties` — see [Changing Minecraft version](#changing-minecraft-version).
+**Build target:** Minecraft **26.1.2**, Fabric Loader 0.19.3, Fabric API 0.155.2+26.1.2,
+Java **25**, JDA 5.3.0, Gradle 9.6.1.
+
+> **Minecraft 26.x is a different build world.** The 26.x jars ship **deobfuscated** — real names
+> are already in the jar — so none of the usual mapping sets exist for them: Yarn was retired after
+> 1.21.11, Mojang publishes no mappings file, and Fabric's intermediary is the identity mapping
+> `0.0.0`. The mod is therefore written against **Mojang names** and the build synthesises the
+> identity mapping Loom expects. See [Changing Minecraft version](#changing-minecraft-version).
 
 ---
 
@@ -57,7 +63,7 @@ structurally awkward, not just discouraged:
 ## Quick start
 
 ```bash
-# 1. Build both halves (needs JDK 21 and an internet connection for dependencies)
+# 1. Build both halves (needs JDK 25 -- Minecraft 26.1.2 requires it -- and internet access)
 cd discord-bot && ./gradlew build && cd ..
 cd fabric-mod  && ./gradlew build && cd ..
 
@@ -154,8 +160,8 @@ journalctl -u mcmonitor-bot -f
 
 ## Mod installation
 
-1. Install **Fabric Loader 0.16.9+** for Minecraft 1.21.1 from <https://fabricmc.net/use/installer/>.
-2. Download **Fabric API** for 1.21.1 and put it in `mods/`.
+1. Install **Fabric Loader 0.19.3+** for Minecraft 26.1.2 from <https://fabricmc.net/use/installer/>.
+2. Download **Fabric API 0.155.2+26.1.2** and put it in `mods/`.
 3. Put `mcmonitor-1.0.0.jar` in `mods/`.
 4. Launch Minecraft once. The mod writes `config/mcmonitor.json` and logs
    `Minecraft client monitor loaded`.
@@ -441,7 +447,13 @@ means you can share `mcmonitor.json` in a bug report without leaking anything.
 
 Both projects use the Gradle wrapper if you generate one, or a system Gradle 8.x.
 
-Both projects ship a Gradle wrapper, so only a JDK 21 installation is required.
+Both projects ship a Gradle wrapper (9.6.1), so only a **JDK 25** installation is required.
+Loom checks the JVM Gradle itself runs on, so `JAVA_HOME` must point at JDK 25 — targeting it
+through a toolchain is not enough.
+
+```bash
+export JAVA_HOME=/path/to/jdk-25
+```
 
 ```bash
 # Discord bot
@@ -470,31 +482,67 @@ Note: `build/libs/` also contains `mcmonitor-bot-1.0.0-thin.jar` — that is the
 
 ## Changing Minecraft version
 
-Edit **only** `fabric-mod/gradle.properties`. Get a matching set of values from
-<https://fabricmc.net/develop/> for your version:
+Edit **only** `fabric-mod/gradle.properties`. Get a matching set from <https://fabricmc.net/develop/>:
 
 ```properties
-minecraft_version=1.21.1
-yarn_mappings=1.21.1+build.3
-loader_version=0.16.9
-fabric_version=0.115.0+1.21.1
-java_version=21
+minecraft_version=26.1.2
+loader_version=0.19.3
+fabric_version=0.155.2+26.1.2
+java_version=25
 ```
 
-Then check these version-sensitive call sites, which are the only ones that move between versions:
+### Why there is no `yarn_mappings` line
 
-| What | Where | 1.20.1 | 1.21.x |
-|---|---|---|---|
-| HUD callback signature | `McMonitorClient.registerHud` | `(DrawContext, float tickDelta)` | `(DrawContext, RenderTickCounter)` |
-| Frame rate | `StatusCollector.currentFps` | parse `client.fpsDebugString` | `client.getCurrentFps()` |
-| Java toolchain | `gradle.properties` | 17 | 21 |
-| Item enchantment check | `InventoryCollector` | `stack.hasEnchantments()` | `stack.hasEnchantments()` (unchanged) |
-| Screenshot capture | `ScreenshotService` | `ScreenshotRecorder.takeScreenshot(Framebuffer)` | unchanged |
+Minecraft 26.x ships **deobfuscated**: open the client jar and you find
+`net/minecraft/client/Minecraft.class`, not `net/minecraft/class_310.class`. Three consequences
+follow, and all three are load-bearing for this build:
 
-`StatusCollector.currentFps` already catches `NoSuchMethodError` and returns `null` rather than
-crashing, so an unported build degrades to "FPS hidden" instead of failing.
+| | |
+|---|---|
+| Yarn | Retired. The newest Yarn build is `1.21.11+build.6`; there is none for any 26.x version |
+| Mojang mappings | Not published — the 26.1.2 version manifest has `client`/`server` downloads and no `client_mappings` |
+| Fabric intermediary | The identity mapping `net.fabricmc:intermediary:0.0.0`, an empty tiny file |
 
----
+Loom still insists on a mappings artifact that declares a `named` namespace, and the identity
+intermediary declares only `official`/`intermediary`. So `build.gradle` generates the one-line tiny
+v2 file Loom wants — `official`, `intermediary`, `named`, no entries, i.e. all three namespaces are
+the identity. That is exactly correct for an already-named jar, and it is generated at build time
+rather than committed so there is no opaque binary in the repository.
+
+### Toolchain constraints
+
+* **Gradle itself must run on JDK 25**, not merely target it — Loom checks the Gradle JVM and
+  refuses with *"Minecraft 26.1.2 requires Java 25 but Gradle is using 21"*. Set `JAVA_HOME` to a
+  JDK 25 before invoking the wrapper.
+* **Gradle 9.5+** is required by Loom 1.17.17; both wrappers are pinned to 9.6.1.
+* The bot is pinned to Java 25 too, purely so one JDK builds both halves. It needs only 17+.
+
+### Going back to a 1.21.x version
+
+Possible, but it is not a one-line change: 1.21.x is obfuscated and Yarn-mapped, so you would add
+`yarn_mappings` back, switch `mappings` in `build.gradle` to
+`"net.fabricmc:yarn:${yarn_mappings}:v2"`, and rename every Minecraft symbol in the mod from Mojang
+to Yarn (`Minecraft`→`MinecraftClient`, `Component`→`Text`, `getHoverName()`→`getName()`, …). The
+protocol, config, networking and privacy code is pure Java and needs no changes at all — only the
+eight classes that touch Minecraft directly.
+
+### API surface that moved in 26.x
+
+These are the calls that changed versus 1.21.x, all verified against the real 26.1.2 jar:
+
+| What | 1.21.x (Yarn) | 26.1.2 (Mojang) |
+|---|---|---|
+| HUD hook | `HudRenderCallback.EVENT` | **Removed.** `HudElementRegistry.addLast(id, HudElement)` |
+| HUD draw surface | `DrawContext` | `GuiGraphicsExtractor`; `drawTextWithShadow` → `text`, `getScaledWindowWidth` → `guiWidth` |
+| Screenshot | `ScreenshotRecorder.takeScreenshot(fb)` returns `NativeImage` | `Screenshot.takeScreenshot(target, Consumer<NativeImage>)` — callback-based |
+| Screenshot bytes | `NativeImage.getBytes()` | Gone; the mod copies `makePixelArray()` into a `BufferedImage` |
+| Client commands | `ClientCommandManager` | `ClientCommands` |
+| Game profile | `getName()` / `getId()` | It is a record: `name()` / `id()` |
+| Chat output | `inGameHud.getChatHud().addMessage` | `gui.getChat().addClientSystemMessage` |
+| Text | `Text`, `Formatting`, `.formatted()` | `Component`, `ChatFormatting`, `.withStyle()` |
+| Dimension id | `world.getRegistryKey().getValue()` | `level.dimension().identifier()` |
+| Server entry | `getCurrentServerEntry()`, `.address` | `getCurrentServer()`, `.ip` |
+| Frame rate | `getCurrentFps()` | `getFps()` |
 
 ## Troubleshooting
 
@@ -564,6 +612,11 @@ Every one of these must be true:
 
 If the reply says *too large to send even after downscaling*, lower `maxScreenshotDimension`.
 
+If screenshots arrive with the red and blue channels swapped, the pixel order returned by
+`NativeImage.makePixelArray()` differs from what `ScreenshotService` assumes — change
+`BufferedImage.TYPE_INT_RGB` handling in `ScreenshotService.encode` to swap them. This is the one
+part of the 26.x port that cannot be verified without running the game.
+
 If the bot logs *Refusing to upload a screenshot of N bytes*, raise `limits.maxScreenshotBytes`
 (capped at 8 MiB) or lower the mod's `maxScreenshotBytes`.
 
@@ -583,11 +636,24 @@ shows the client's. A field is shared only if **both** allow it — if they disa
 
 By design. It can only be hidden while monitoring is off (`/monitoring disable`).
 
+### The mod will not build
+
+| Message | Fix |
+|---|---|
+| `Minecraft 26.1.2 requires Java 25 but Gradle is using 21` | Loom checks the JVM **Gradle** runs on, not the toolchain. `export JAVA_HOME=/path/to/jdk-25` and rerun the wrapper |
+| `Could not resolve net.fabricmc:fabric-loom:1.17.17` … `plugin.api-version '9.5.0'` | Loom 1.17+ needs Gradle 9.5+. The wrapper is pinned to 9.6.1; if you replaced it, put it back |
+| `Failed to find official mojang mappings for 26.1.2` | Expected — Mojang publishes none for 26.x. Do not set `mappings loom.officialMojangMappings()`; the build generates an identity mapping instead |
+| `Could not find namespace "named" in provided tiny tree` | Something replaced the generated identity mapping with `net.fabricmc:intermediary:0.0.0`, which declares no `named` namespace. Restore the `identityMappingsJar` block in `build.gradle` |
+| `You can't map a property that does not exist: mainClassName` | The Shadow plugin predates Gradle 9. Use `com.gradleup.shadow` 9.x |
+| Java errors like `package net.minecraft.text does not exist` | The source was reverted to Yarn names. 26.x uses Mojang names — see the API table above |
+
 ### Mod does not load
 
 * Check `logs/latest.log` for `Minecraft client monitor loaded`.
-* `Incompatible mods found` — the `minecraft` and `fabricloader` versions in `fabric.mod.json` are
-  built from `gradle.properties`. Rebuild against your actual version.
+* `Incompatible mods found` — the `minecraft`, `fabricloader` and `java` requirements in
+  `fabric.mod.json` are generated from `gradle.properties`. Rebuild against your actual version.
+* `requires java 25 or above` — Minecraft 26.x needs a Java 25 runtime. Point your launcher's
+  Java installation at JDK 25.
 * Fabric API must be present in `mods/`.
 
 ---

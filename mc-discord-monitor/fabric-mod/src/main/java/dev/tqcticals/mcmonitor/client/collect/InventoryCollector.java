@@ -2,9 +2,9 @@ package dev.tqcticals.mcmonitor.client.collect;
 
 import dev.tqcticals.mcmonitor.client.config.ModConfig;
 import dev.tqcticals.mcmonitor.client.protocol.Payloads;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Produces the text-only inventory summary.
@@ -40,18 +40,18 @@ public final class InventoryCollector {
      *
      * @return the summary, or null if inventory sharing is disabled or there is no player
      */
-    public static Payloads.Inventory collect(ClientPlayerEntity player, ModConfig config) {
+    public static Payloads.Inventory collect(LocalPlayer player, ModConfig config) {
         if (player == null || !Boolean.TRUE.equals(config.privacy.shareInventory)) {
             return null;
         }
 
-        PlayerInventory inventory = player.getInventory();
+        Inventory inventory = player.getInventory();
         Payloads.Inventory result = new Payloads.Inventory();
         int empty = 0;
 
-        int size = Math.min(inventory.size(), OFFHAND_SLOT + 1);
+        int size = Math.min(inventory.getContainerSize(), OFFHAND_SLOT + 1);
         for (int slot = 0; slot < size; slot++) {
-            ItemStack stack = inventory.getStack(slot);
+            ItemStack stack = inventory.getItem(slot);
             if (stack == null || stack.isEmpty()) {
                 empty++;
                 continue;
@@ -62,19 +62,19 @@ public final class InventoryCollector {
             Payloads.ItemEntry entry = new Payloads.ItemEntry();
             entry.slot = slot;
             entry.section = sectionFor(slot);
-            entry.name = stack.getName().getString();
+            entry.name = stack.getHoverName().getString();
             entry.count = stack.getCount();
-            if (stack.isDamageable()) {
-                entry.damage = stack.getDamage();
+            if (stack.isDamageableItem()) {
+                entry.damage = stack.getDamageValue();
                 entry.maxDamage = stack.getMaxDamage();
             }
-            entry.enchanted = stack.hasEnchantments();
+            entry.enchanted = stack.isEnchanted();
             result.items.add(entry);
         }
 
         result.emptySlots = empty;
         if (Boolean.TRUE.equals(config.privacy.shareHeldItem)) {
-            ItemStack held = player.getMainHandStack();
+            ItemStack held = player.getMainHandItem();
             result.selectedItem = held.isEmpty() ? "empty hand" : StatusCollector.describeStack(held);
         }
         return result;

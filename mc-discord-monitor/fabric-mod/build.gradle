@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.9-SNAPSHOT'
+    id 'fabric-loom' version '1.17.17'
     id 'maven-publish'
 }
 
@@ -15,9 +15,38 @@ repositories {
     mavenCentral()
 }
 
+// ---------------------------------------------------------------------------------------------
+// Identity mappings for the deobfuscated Minecraft 26.x jars.
+//
+// Minecraft 26.x ships with real names already in the jar (net.minecraft.client.Minecraft,
+// com.mojang.blaze3d.*). Because of that, none of the usual mapping sets exist for it: Mojang
+// publishes no *_mappings file, Yarn was retired after 1.21.11, and Fabric's intermediary for 26.x
+// is the empty identity mapping 0.0.0 -- which Loom rejects because it declares no "named"
+// namespace.
+//
+// So we synthesise the one Loom wants: a tiny v2 file declaring official/intermediary/named with no
+// entries, i.e. all three namespaces are the identity. That is exactly correct for a jar that is
+// already named, and it is generated here rather than committed so there is no opaque binary in the
+// repository.
+// ---------------------------------------------------------------------------------------------
+def identityMappingsJar = file("${buildDir}/identity-mappings/identity-mappings.jar")
+if (!identityMappingsJar.exists()) {
+    identityMappingsJar.parentFile.mkdirs()
+    new java.util.zip.ZipOutputStream(new FileOutputStream(identityMappingsJar)).withCloseable { zos ->
+        zos.putNextEntry(new java.util.zip.ZipEntry('mappings/mappings.tiny'))
+        zos.write("tiny\t2\t0\tofficial\tintermediary\tnamed\n".getBytes('UTF-8'))
+        zos.closeEntry()
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    // Minecraft 26.x ships DEOBFUSCATED -- the shipped jar already carries real Mojang names
+    // (net.minecraft.client.Minecraft, com.mojang.blaze3d.*, ...). Consequently there is nothing to
+    // map: Mojang publishes no mappings file for 26.1.2, Yarn was retired at 1.21.11, and Fabric's
+    // intermediary is the identity mapping 0.0.0. The mod is therefore written directly against
+    // Mojang names.
+    mappings files(identityMappingsJar)
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 

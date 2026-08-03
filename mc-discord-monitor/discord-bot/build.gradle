@@ -3,7 +3,7 @@ plugins {
     id 'application'
     // Produces the single runnable fat jar. GradleUp's shadow is the maintained successor to
     // johnrengelman's plugin, which stopped being updated at Gradle 8.
-    id 'com.gradleup.shadow' version '8.3.5'
+    id 'com.gradleup.shadow' version '9.6.1'
 }
 
 group = 'dev.tqcticals'

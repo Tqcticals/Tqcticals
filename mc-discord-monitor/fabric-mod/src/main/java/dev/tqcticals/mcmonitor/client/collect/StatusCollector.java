@@ -2,15 +2,15 @@ package dev.tqcticals.mcmonitor.client.collect;
 
 import dev.tqcticals.mcmonitor.client.config.ModConfig;
 import dev.tqcticals.mcmonitor.client.protocol.Payloads;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.ingame.HandledScreen;
-import net.minecraft.client.gui.screen.ingame.InventoryScreen;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.network.PlayerListEntry;
-import net.minecraft.client.network.ServerInfo;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Builds the {@link Payloads.Status} snapshot from the running client.
@@ -41,7 +41,7 @@ public final class StatusCollector {
      *
      * @param monitoringEnabled whether monitoring is currently on, echoed back for the status card
      */
-    public Payloads.Status collect(MinecraftClient client, ModConfig config, boolean monitoringEnabled) {
+    public Payloads.Status collect(Minecraft client, ModConfig config, boolean monitoringEnabled) {
         Payloads.Privacy privacy = config.privacy;
         Payloads.Status status = new Payloads.Status();
 
@@ -52,31 +52,31 @@ public final class StatusCollector {
         status.modVersion = Versions.modVersion();
         status.minecraftVersion = Versions.minecraftVersion();
 
-        ClientPlayerEntity player = client.player;
-        ClientWorld world = client.world;
+        LocalPlayer player = client.player;
+        ClientLevel world = client.level;
 
         // ---- identity -------------------------------------------------------------------------
         if (Boolean.TRUE.equals(privacy.shareUsername)) {
             if (player != null) {
-                status.username = player.getGameProfile().getName();
-            } else if (client.getSession() != null) {
-                status.username = client.getSession().getUsername();
+                status.username = player.getGameProfile().name();
+            } else if (client.getUser() != null) {
+                status.username = client.getUser().getName();
             }
         }
 
         // ---- server ---------------------------------------------------------------------------
         if (Boolean.TRUE.equals(privacy.shareServerAddress)) {
-            status.singleplayer = client.isInSingleplayer();
-            ServerInfo server = client.getCurrentServerEntry();
+            status.singleplayer = client.hasSingleplayerServer();
+            ServerData server = client.getCurrentServer();
             if (server != null) {
-                status.serverAddress = server.address;
+                status.serverAddress = server.ip;
                 status.serverName = server.name;
             }
         }
 
         // ---- world ----------------------------------------------------------------------------
         if (world != null && Boolean.TRUE.equals(privacy.shareDimension)) {
-            status.dimension = world.getRegistryKey().getValue().toString();
+            status.dimension = world.dimension().identifier().toString();
         }
         if (player != null && Boolean.TRUE.equals(privacy.shareCoordinates)) {
             status.x = player.getX();
@@ -88,14 +88,14 @@ public final class StatusCollector {
         if (player != null && Boolean.TRUE.equals(privacy.shareHealth)) {
             status.health = player.getHealth();
             status.maxHealth = player.getMaxHealth();
-            status.food = player.getHungerManager().getFoodLevel();
-            status.armor = player.getArmor();
+            status.food = player.getFoodData().getFoodLevel();
+            status.armor = player.getArmorValue();
             status.experienceLevel = player.experienceLevel;
         }
 
         // ---- held item ------------------------------------------------------------------------
         if (player != null && Boolean.TRUE.equals(privacy.shareHeldItem)) {
-            ItemStack held = player.getMainHandStack();
+            ItemStack held = player.getMainHandItem();
             status.heldItem = held.isEmpty() ? "empty hand" : describeStack(held);
         }
 
@@ -103,7 +103,7 @@ public final class StatusCollector {
         if (Boolean.TRUE.equals(privacy.shareScreenName)) {
             status.screenCategory = categoriseScreen(client);
             if (Boolean.TRUE.equals(privacy.shareScreenDetail)) {
-                Screen screen = client.currentScreen;
+                Screen screen = client.screen;
                 if (screen != null) {
                     String title = screen.getTitle().getString();
                     status.screenDetail = title.isBlank() ? screen.getClass().getSimpleName() : title;
@@ -121,12 +121,12 @@ public final class StatusCollector {
     }
 
     /** Ping to the current server, or null when in singleplayer or not yet known. */
-    public static Integer currentPing(MinecraftClient client) {
-        if (client.player == null || client.getNetworkHandler() == null) {
+    public static Integer currentPing(Minecraft client) {
+        if (client.player == null || client.getConnection() == null) {
             return null;
         }
-        PlayerListEntry entry = client.getNetworkHandler()
-                .getPlayerListEntry(client.player.getGameProfile().getId());
+        PlayerInfo entry = client.getConnection()
+                .getPlayerInfo(client.player.getGameProfile().id());
         if (entry == null) {
             return null;
         }
@@ -141,9 +141,9 @@ public final class StatusCollector {
      * lives in {@code fpsDebugString} and has to be parsed out -- see the compatibility table in
      * the README.
      */
-    public static Integer currentFps(MinecraftClient client) {
+    public static Integer currentFps(Minecraft client) {
         try {
-            return client.getCurrentFps();
+            return client.getFps();
         } catch (NoSuchMethodError | NoClassDefFoundError error) {
             return null;
         }
@@ -155,15 +155,15 @@ public final class StatusCollector {
      * <p>Deliberately coarse: "a container is open" is useful context for a status card, while the
      * container's contents and title are a separate, off-by-default switch.
      */
-    public static String categoriseScreen(MinecraftClient client) {
-        Screen screen = client.currentScreen;
+    public static String categoriseScreen(Minecraft client) {
+        Screen screen = client.screen;
         if (screen == null) {
             return client.player == null ? SCREEN_LOADING : SCREEN_GAMEPLAY;
         }
         if (screen instanceof InventoryScreen) {
             return SCREEN_INVENTORY;
         }
-        if (screen instanceof HandledScreen<?>) {
+        if (screen instanceof AbstractContainerScreen<?>) {
             return SCREEN_CONTAINER;
         }
         String name = screen.getClass().getSimpleName();
@@ -182,7 +182,7 @@ public final class StatusCollector {
         if (stack == null || stack.isEmpty()) {
             return "empty";
         }
-        String name = stack.getName().getString();
+        String name = stack.getHoverName().getString();
         return stack.getCount() > 1 ? name + " x" + stack.getCount() : name;
     }
 
@@ -191,15 +191,15 @@ public final class StatusCollector {
     }
 
     /** Convenience: server info for {@code /serverinfo}, honouring the same privacy switch. */
-    public Payloads.ServerInfo collectServerInfo(MinecraftClient client, ModConfig config, long joinedAtMs) {
+    public Payloads.ServerInfo collectServerInfo(Minecraft client, ModConfig config, long joinedAtMs) {
         Payloads.ServerInfo info = new Payloads.ServerInfo();
-        info.connected = client.world != null;
+        info.connected = client.level != null;
         info.minecraftVersion = Versions.minecraftVersion();
         if (Boolean.TRUE.equals(config.privacy.shareServerAddress)) {
-            info.singleplayer = client.isInSingleplayer();
-            ServerInfo server = client.getCurrentServerEntry();
+            info.singleplayer = client.hasSingleplayerServer();
+            ServerData server = client.getCurrentServer();
             if (server != null) {
-                info.address = server.address;
+                info.address = server.ip;
                 info.name = server.name;
             }
         }
