@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "mcmonitor",
+  "version": "${version}",
+  "name": "Minecraft Client Monitor",
+  "description": "Client-side monitoring bridge: reports this client's own status, chat and optional screenshots to a Discord bot you control. Client-side only, opt-in, with per-field privacy switches and a permanent on-screen indicator while monitoring is active.",
+  "authors": [
+    "Tqcticals"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Tqcticals/Tqcticals",
+    "sources": "https://github.com/Tqcticals/Tqcticals"
+  },
+  "license": "MIT",
+  "icon": "assets/mcmonitor/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.tqcticals.mcmonitor.client.McMonitorClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}"
+  },
+  "suggests": {}
+}

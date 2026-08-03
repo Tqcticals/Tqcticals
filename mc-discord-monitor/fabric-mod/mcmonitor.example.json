@@ -1,0 +1,55 @@
+{
+  "_comment": "Example of .minecraft/config/mcmonitor.json. The mod writes this file itself on first launch; this copy is here so you can see every option in one place. Delete the _comment keys if you paste this in.",
+
+  "configVersion": 1,
+
+  "_comment_serverUrl": "CUSTOMISE. The bot's WebSocket URL. Use wss:// unless the bot runs on this same machine. Set it in game with: /mcmonitor connect wss://host:8467",
+  "serverUrl": "wss://PUT-YOUR-BOT-HOST-HERE:8467",
+
+  "_comment_fingerprint": "CUSTOMISE only if the bot uses a self-signed certificate. The bot prints this value on startup. Leave empty for a certificate from a normal CA.",
+  "serverFingerprintSha256": "",
+
+  "clientName": "Gaming PC",
+
+  "enabled": true,
+  "autoReconnect": true,
+
+  "statusIntervalSeconds": 60,
+  "minStatusIntervalSeconds": 5,
+
+  "_comment_screenshots": "allowScreenshots is the local off-switch. While false, no screenshot is ever captured no matter what Discord asks for. It can only be changed here or with /mcmonitor screenshots on|off in game.",
+  "allowScreenshots": false,
+  "minScreenshotIntervalSeconds": 10,
+  "maxScreenshotDimension": 1600,
+  "maxScreenshotBytes": 4194304,
+  "jpegQuality": 0.75,
+
+  "_comment_hud": "The indicator cannot be hidden while monitoring is active. hudPosition is TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT or BOTTOM_RIGHT.",
+  "showHudIndicator": true,
+  "hudPosition": "TOP_RIGHT",
+  "chatNotifications": true,
+
+  "_comment_privacy": "The authoritative privacy switches. A field set to false is never collected and never sent. The bot can restrict further but can never loosen these.",
+  "privacy": {
+    "shareCoordinates": true,
+    "shareDimension": true,
+    "shareServerAddress": true,
+    "shareUsername": true,
+    "shareHealth": true,
+    "shareInventory": true,
+    "shareHeldItem": true,
+    "shareScreenName": true,
+    "shareScreenDetail": false,
+    "sharePerformance": true,
+    "shareChat": true,
+    "shareOutgoingChat": false,
+    "shareScreenshots": false
+  },
+
+  "importantChatKeywords": [
+    "tpa",
+    "raid"
+  ],
+
+  "lowHealthThreshold": 6
+}

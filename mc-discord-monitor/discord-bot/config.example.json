@@ -1,0 +1,90 @@
+{
+  "configVersion": 1,
+  "discord": {
+    "ownerUserId": "PUT-YOUR-DISCORD-USER-ID-HERE",
+    "allowedGuildIds": [
+      "PUT-YOUR-SERVER-ID-HERE"
+    ],
+    "commandGuildIds": [
+      "PUT-YOUR-SERVER-ID-HERE"
+    ],
+    "managerRoleIds": [
+      "PUT-A-ROLE-ID-HERE"
+    ],
+    "managerUserIds": [],
+    "viewerRoleIds": [],
+    "viewerUserIds": [],
+    "statusChannelId": "",
+    "auditChannelId": "",
+    "ephemeralReplies": true
+  },
+  "server": {
+    "bindHost": "127.0.0.1",
+    "port": 8467,
+    "tlsEnabled": false,
+    "keystorePath": "config/mcmonitor-keystore.p12",
+    "keystorePasswordEnv": "MCMONITOR_KEYSTORE_PASSWORD",
+    "connectionLostTimeoutSeconds": 30,
+    "maxClients": 4,
+    "pairingCodeTtlSeconds": 300
+  },
+  "monitoring": {
+    "enabled": false,
+    "statusIntervalSeconds": 60,
+    "screenshotIntervalSeconds": 0,
+    "screenshotsEnabled": false,
+    "minScreenshotIntervalSeconds": 10
+  },
+  "notifications": {
+    "clientConnected": true,
+    "clientDisconnected": true,
+    "joinedServer": true,
+    "leftServer": true,
+    "dimensionChanged": true,
+    "death": true,
+    "respawn": false,
+    "lowHealth": true,
+    "screenshotInterval": true,
+    "importantChat": true,
+    "relayAllChat": false,
+    "lowHealthThreshold": 6,
+    "lowHealthCooldownSeconds": 120
+  },
+  "chatFilter": {
+    "keywords": [
+      "help",
+      "@everyone"
+    ],
+    "regexes": [],
+    "matchOwnUsername": true,
+    "matchWhispers": true,
+    "ignoredSenders": [],
+    "mutedSubstrings": [],
+    "maxChatMessagesPerMinute": 10,
+    "duplicateSuppressSeconds": 30,
+    "historySize": 200
+  },
+  "limits": {
+    "clientMessagesPer10s": 40,
+    "commandsPerUserPerMinute": 20,
+    "screenshotsPer10Minutes": 20,
+    "pairAttemptsPer10Minutes": 10,
+    "maxScreenshotBytes": 7340032,
+    "commandTimeoutSeconds": 15
+  },
+  "privacy": {
+    "shareCoordinates": true,
+    "shareDimension": true,
+    "shareServerAddress": true,
+    "shareUsername": true,
+    "shareHealth": true,
+    "shareInventory": true,
+    "shareHeldItem": true,
+    "shareScreenName": true,
+    "shareScreenDetail": false,
+    "sharePerformance": true,
+    "shareChat": true,
+    "shareOutgoingChat": false,
+    "shareScreenshots": true
+  }
+}

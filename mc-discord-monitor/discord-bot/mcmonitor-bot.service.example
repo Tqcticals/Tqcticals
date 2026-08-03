@@ -1,0 +1,40 @@
+# systemd unit for the Minecraft client monitor bot.
+#
+#   sudo cp mcmonitor-bot.service.example /etc/systemd/system/mcmonitor-bot.service
+#   sudo $EDITOR /etc/systemd/system/mcmonitor-bot.service     # set User/WorkingDirectory/paths
+#   sudo systemctl daemon-reload && sudo systemctl enable --now mcmonitor-bot
+
+[Unit]
+Description=Minecraft client monitor Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# CUSTOMISE all four of these.
+User=CHANGE-ME
+Group=CHANGE-ME
+WorkingDirectory=/home/CHANGE-ME/mcmonitor
+ExecStart=/usr/bin/java -jar /home/CHANGE-ME/mcmonitor/mcmonitor-bot-1.0.0.jar
+
+# The token lives here, not in config.json. Must be chmod 600 and owned by User=.
+EnvironmentFile=/home/CHANGE-ME/mcmonitor/.env
+
+Restart=on-failure
+RestartSec=10s
+
+# The bot needs only its own working directory.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/CHANGE-ME/mcmonitor
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

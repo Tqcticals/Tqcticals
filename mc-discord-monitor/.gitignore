@@ -1,0 +1,30 @@
+# Build output
+build/
+out/
+.gradle/
+*.class
+
+# Secrets and runtime state -- never commit these.
+.env
+config/config.json
+config/clients.json
+config/*.p12
+config/*.jks
+config/mcmonitor-credentials.json
+logs/
+
+# The examples ARE committed; the real files above are not.
+!config.example.json
+!.env.example
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
