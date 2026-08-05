@@ -1,0 +1,2958 @@
+{
+  "name": "Tqcticals Pixel Pack",
+  "version": "1.0.0",
+  "grid": 32,
+  "iconCount": 194,
+  "atlas": {
+    "image": "sheets/atlas.png",
+    "width": 512,
+    "height": 416,
+    "columns": 16
+  },
+  "categories": {
+    "achievements": [
+      "ach_first_login",
+      "ach_master_builder",
+      "ach_millionaire",
+      "ach_legendary_miner",
+      "ach_farmer",
+      "ach_fisherman",
+      "ach_explorer",
+      "ach_collector",
+      "ach_boss_slayer",
+      "ach_richest_player",
+      "ach_top_trader"
+    ],
+    "blocks": [
+      "blk_dirt",
+      "blk_grass",
+      "blk_cave_rock",
+      "blk_bedrock",
+      "blk_sand",
+      "blk_gravel",
+      "blk_snow",
+      "blk_clay",
+      "blk_coal_vein",
+      "blk_iron_vein",
+      "blk_gold_vein",
+      "blk_diamond_vein",
+      "blk_ruby_vein",
+      "blk_emerald_vein",
+      "blk_brick_wall",
+      "blk_stone_brick",
+      "blk_sandstone_brick",
+      "blk_wood_plank",
+      "blk_log",
+      "blk_marble",
+      "blk_checker",
+      "blk_metal_plate",
+      "blk_glass",
+      "blk_neon",
+      "blk_leaves",
+      "blk_bamboo",
+      "blk_cactus",
+      "blk_mushroom",
+      "blk_vine",
+      "blk_hay",
+      "blk_lava",
+      "blk_water",
+      "blk_ice",
+      "blk_slime",
+      "blk_cloud",
+      "blk_obsidian",
+      "blk_crystal",
+      "blk_magic",
+      "blk_portal",
+      "blk_candy",
+      "blk_spikes",
+      "blk_bg_cave",
+      "blk_bg_wood",
+      "blk_bg_brick",
+      "blk_bg_sky"
+    ],
+    "building": [
+      "brick",
+      "marble",
+      "wood_plank",
+      "sandstone",
+      "ice_block",
+      "lava_block",
+      "glass",
+      "metal_block"
+    ],
+    "cosmetic": [
+      "rubber_duck",
+      "trophy",
+      "crown_badge",
+      "vip_badge",
+      "moderator_badge",
+      "paint_palette",
+      "party_hat",
+      "top_hat",
+      "pirate_hat",
+      "horse_mask",
+      "dragon_mask",
+      "robot_helmet",
+      "pumpkin_helmet",
+      "viking_helmet"
+    ],
+    "currency": [
+      "gold_coin",
+      "silver_coin",
+      "copper_coin",
+      "platinum_coin",
+      "emerald_coin",
+      "diamond_coin",
+      "ruby_coin"
+    ],
+    "gems": [
+      "blue_gem",
+      "green_gem",
+      "purple_gem",
+      "red_gem",
+      "rainbow_gem",
+      "crystal_cluster",
+      "energy_crystal"
+    ],
+    "equipment": [
+      "bronze_helmet",
+      "knight_helmet",
+      "wizard_hat",
+      "crown",
+      "angel_wings",
+      "devil_wings",
+      "backpack",
+      "jetpack"
+    ],
+    "farming": [
+      "wheat",
+      "carrot",
+      "potato",
+      "tomato",
+      "pumpkin",
+      "corn",
+      "cotton",
+      "watermelon",
+      "blueberry",
+      "apple"
+    ],
+    "food": [
+      "hamburger",
+      "pizza",
+      "cake",
+      "donut",
+      "food_apple",
+      "banana",
+      "fish",
+      "steak"
+    ],
+    "potions": [
+      "health_potion",
+      "mana_potion",
+      "speed_potion",
+      "luck_potion",
+      "mining_potion",
+      "farming_potion"
+    ],
+    "furniture": [
+      "wooden_chair",
+      "table",
+      "chest",
+      "lamp",
+      "fireplace",
+      "couch",
+      "bookshelf",
+      "bed"
+    ],
+    "misc": [
+      "key",
+      "treasure_chest",
+      "scroll",
+      "map_icon",
+      "mail",
+      "gift_box",
+      "star",
+      "heart",
+      "fire",
+      "ice",
+      "skull",
+      "lightning_bolt"
+    ],
+    "nature": [
+      "bush",
+      "flower",
+      "rose",
+      "tree_sapling",
+      "palm_tree",
+      "mushroom",
+      "cactus",
+      "bamboo"
+    ],
+    "resources": [
+      "dirt",
+      "stone",
+      "coal",
+      "iron_ore",
+      "gold_ore",
+      "diamond_ore",
+      "emerald_ore",
+      "ruby_ore",
+      "obsidian",
+      "crystal_ore"
+    ],
+    "tools": [
+      "wooden_pickaxe",
+      "stone_pickaxe",
+      "iron_pickaxe",
+      "golden_pickaxe",
+      "diamond_pickaxe",
+      "ruby_pickaxe",
+      "mythic_pickaxe",
+      "wooden_axe",
+      "battle_axe",
+      "chainsaw",
+      "magic_wand",
+      "fishing_rod",
+      "hammer",
+      "wrench"
+    ],
+    "ui": [
+      "ui_inventory",
+      "ui_backpack",
+      "ui_crafting",
+      "ui_settings",
+      "ui_friends",
+      "ui_mail",
+      "ui_quest",
+      "ui_shop",
+      "ui_currency",
+      "ui_skills",
+      "ui_pets",
+      "ui_trading",
+      "ui_market",
+      "ui_auction",
+      "ui_teleport",
+      "ui_home",
+      "ui_build",
+      "ui_destroy"
+    ]
+  },
+  "icons": [
+    {
+      "key": "ach_first_login",
+      "label": "First Login",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_first_login.png",
+      "png512": "icons/512/achievements/ach_first_login.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ach_master_builder",
+      "label": "Master Builder",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_master_builder.png",
+      "png512": "icons/512/achievements/ach_master_builder.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ach_millionaire",
+      "label": "Millionaire",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_millionaire.png",
+      "png512": "icons/512/achievements/ach_millionaire.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ach_legendary_miner",
+      "label": "Legendary Miner",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_legendary_miner.png",
+      "png512": "icons/512/achievements/ach_legendary_miner.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ach_farmer",
+      "label": "Farmer",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_farmer.png",
+      "png512": "icons/512/achievements/ach_farmer.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ach_fisherman",
+      "label": "Fisherman",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_fisherman.png",
+      "png512": "icons/512/achievements/ach_fisherman.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ach_explorer",
+      "label": "Explorer",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_explorer.png",
+      "png512": "icons/512/achievements/ach_explorer.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ach_collector",
+      "label": "Collector",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_collector.png",
+      "png512": "icons/512/achievements/ach_collector.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ach_boss_slayer",
+      "label": "Boss Slayer",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_boss_slayer.png",
+      "png512": "icons/512/achievements/ach_boss_slayer.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ach_richest_player",
+      "label": "Richest Player",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_richest_player.png",
+      "png512": "icons/512/achievements/ach_richest_player.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ach_top_trader",
+      "label": "Top Trader",
+      "category": "achievements",
+      "png32": "icons/32/achievements/ach_top_trader.png",
+      "png512": "icons/512/achievements/ach_top_trader.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "blk_dirt",
+      "label": "Dirt",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_dirt.png",
+      "png512": "icons/512/blocks/blk_dirt.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_grass",
+      "label": "Grass Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_grass.png",
+      "png512": "icons/512/blocks/blk_grass.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_cave_rock",
+      "label": "Cave Rock",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_cave_rock.png",
+      "png512": "icons/512/blocks/blk_cave_rock.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_bedrock",
+      "label": "Bedrock",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_bedrock.png",
+      "png512": "icons/512/blocks/blk_bedrock.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_sand",
+      "label": "Sand",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_sand.png",
+      "png512": "icons/512/blocks/blk_sand.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_gravel",
+      "label": "Gravel",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_gravel.png",
+      "png512": "icons/512/blocks/blk_gravel.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_snow",
+      "label": "Snow Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_snow.png",
+      "png512": "icons/512/blocks/blk_snow.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_clay",
+      "label": "Clay Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_clay.png",
+      "png512": "icons/512/blocks/blk_clay.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_coal_vein",
+      "label": "Coal Vein",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_coal_vein.png",
+      "png512": "icons/512/blocks/blk_coal_vein.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_iron_vein",
+      "label": "Iron Vein",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_iron_vein.png",
+      "png512": "icons/512/blocks/blk_iron_vein.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_gold_vein",
+      "label": "Gold Vein",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_gold_vein.png",
+      "png512": "icons/512/blocks/blk_gold_vein.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_diamond_vein",
+      "label": "Diamond Vein",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_diamond_vein.png",
+      "png512": "icons/512/blocks/blk_diamond_vein.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_ruby_vein",
+      "label": "Ruby Vein",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_ruby_vein.png",
+      "png512": "icons/512/blocks/blk_ruby_vein.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_emerald_vein",
+      "label": "Emerald Vein",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_emerald_vein.png",
+      "png512": "icons/512/blocks/blk_emerald_vein.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_brick_wall",
+      "label": "Brick Wall",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_brick_wall.png",
+      "png512": "icons/512/blocks/blk_brick_wall.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_stone_brick",
+      "label": "Stone Brick",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_stone_brick.png",
+      "png512": "icons/512/blocks/blk_stone_brick.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_sandstone_brick",
+      "label": "Sandstone Brick",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_sandstone_brick.png",
+      "png512": "icons/512/blocks/blk_sandstone_brick.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_wood_plank",
+      "label": "Wood Plank",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_wood_plank.png",
+      "png512": "icons/512/blocks/blk_wood_plank.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_log",
+      "label": "Log Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_log.png",
+      "png512": "icons/512/blocks/blk_log.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_marble",
+      "label": "Marble Tile",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_marble.png",
+      "png512": "icons/512/blocks/blk_marble.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_checker",
+      "label": "Checker Tile",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_checker.png",
+      "png512": "icons/512/blocks/blk_checker.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_metal_plate",
+      "label": "Metal Plate",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_metal_plate.png",
+      "png512": "icons/512/blocks/blk_metal_plate.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_glass",
+      "label": "Glass Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_glass.png",
+      "png512": "icons/512/blocks/blk_glass.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_neon",
+      "label": "Neon Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_neon.png",
+      "png512": "icons/512/blocks/blk_neon.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_leaves",
+      "label": "Leaves",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_leaves.png",
+      "png512": "icons/512/blocks/blk_leaves.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_bamboo",
+      "label": "Bamboo Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_bamboo.png",
+      "png512": "icons/512/blocks/blk_bamboo.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_cactus",
+      "label": "Cactus Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_cactus.png",
+      "png512": "icons/512/blocks/blk_cactus.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_mushroom",
+      "label": "Mushroom Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_mushroom.png",
+      "png512": "icons/512/blocks/blk_mushroom.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_vine",
+      "label": "Vine Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_vine.png",
+      "png512": "icons/512/blocks/blk_vine.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_hay",
+      "label": "Hay Bale",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_hay.png",
+      "png512": "icons/512/blocks/blk_hay.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_lava",
+      "label": "Lava",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_lava.png",
+      "png512": "icons/512/blocks/blk_lava.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_water",
+      "label": "Water",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_water.png",
+      "png512": "icons/512/blocks/blk_water.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_ice",
+      "label": "Ice",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_ice.png",
+      "png512": "icons/512/blocks/blk_ice.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_slime",
+      "label": "Slime",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_slime.png",
+      "png512": "icons/512/blocks/blk_slime.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_cloud",
+      "label": "Cloud Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_cloud.png",
+      "png512": "icons/512/blocks/blk_cloud.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_obsidian",
+      "label": "Obsidian",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_obsidian.png",
+      "png512": "icons/512/blocks/blk_obsidian.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_crystal",
+      "label": "Crystal Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_crystal.png",
+      "png512": "icons/512/blocks/blk_crystal.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_magic",
+      "label": "Magic Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_magic.png",
+      "png512": "icons/512/blocks/blk_magic.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_portal",
+      "label": "Portal Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_portal.png",
+      "png512": "icons/512/blocks/blk_portal.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_candy",
+      "label": "Candy Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_candy.png",
+      "png512": "icons/512/blocks/blk_candy.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_spikes",
+      "label": "Spike Block",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_spikes.png",
+      "png512": "icons/512/blocks/blk_spikes.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_bg_cave",
+      "label": "Cave Background",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_bg_cave.png",
+      "png512": "icons/512/blocks/blk_bg_cave.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_bg_wood",
+      "label": "Wood Background",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_bg_wood.png",
+      "png512": "icons/512/blocks/blk_bg_wood.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_bg_brick",
+      "label": "Brick Background",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_bg_brick.png",
+      "png512": "icons/512/blocks/blk_bg_brick.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "blk_bg_sky",
+      "label": "Sky Background",
+      "category": "blocks",
+      "png32": "icons/32/blocks/blk_bg_sky.png",
+      "png512": "icons/512/blocks/blk_bg_sky.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": true
+    },
+    {
+      "key": "brick",
+      "label": "Brick",
+      "category": "building",
+      "png32": "icons/32/building/brick.png",
+      "png512": "icons/512/building/brick.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "marble",
+      "label": "Marble",
+      "category": "building",
+      "png32": "icons/32/building/marble.png",
+      "png512": "icons/512/building/marble.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "wood_plank",
+      "label": "Wood Plank",
+      "category": "building",
+      "png32": "icons/32/building/wood_plank.png",
+      "png512": "icons/512/building/wood_plank.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "sandstone",
+      "label": "Sandstone",
+      "category": "building",
+      "png32": "icons/32/building/sandstone.png",
+      "png512": "icons/512/building/sandstone.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ice_block",
+      "label": "Ice Block",
+      "category": "building",
+      "png32": "icons/32/building/ice_block.png",
+      "png512": "icons/512/building/ice_block.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "lava_block",
+      "label": "Lava Block",
+      "category": "building",
+      "png32": "icons/32/building/lava_block.png",
+      "png512": "icons/512/building/lava_block.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "glass",
+      "label": "Glass",
+      "category": "building",
+      "png32": "icons/32/building/glass.png",
+      "png512": "icons/512/building/glass.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "metal_block",
+      "label": "Metal Block",
+      "category": "building",
+      "png32": "icons/32/building/metal_block.png",
+      "png512": "icons/512/building/metal_block.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "rubber_duck",
+      "label": "Rubber Duck",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/rubber_duck.png",
+      "png512": "icons/512/cosmetic/rubber_duck.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "trophy",
+      "label": "Trophy",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/trophy.png",
+      "png512": "icons/512/cosmetic/trophy.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "crown_badge",
+      "label": "Crown Badge",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/crown_badge.png",
+      "png512": "icons/512/cosmetic/crown_badge.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "vip_badge",
+      "label": "VIP Badge",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/vip_badge.png",
+      "png512": "icons/512/cosmetic/vip_badge.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "moderator_badge",
+      "label": "Moderator Badge",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/moderator_badge.png",
+      "png512": "icons/512/cosmetic/moderator_badge.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "paint_palette",
+      "label": "Paint Palette",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/paint_palette.png",
+      "png512": "icons/512/cosmetic/paint_palette.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "party_hat",
+      "label": "Party Hat",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/party_hat.png",
+      "png512": "icons/512/cosmetic/party_hat.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "top_hat",
+      "label": "Top Hat",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/top_hat.png",
+      "png512": "icons/512/cosmetic/top_hat.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "pirate_hat",
+      "label": "Pirate Hat",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/pirate_hat.png",
+      "png512": "icons/512/cosmetic/pirate_hat.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "horse_mask",
+      "label": "Horse Mask",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/horse_mask.png",
+      "png512": "icons/512/cosmetic/horse_mask.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "dragon_mask",
+      "label": "Dragon Mask",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/dragon_mask.png",
+      "png512": "icons/512/cosmetic/dragon_mask.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "robot_helmet",
+      "label": "Robot Helmet",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/robot_helmet.png",
+      "png512": "icons/512/cosmetic/robot_helmet.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "pumpkin_helmet",
+      "label": "Pumpkin Helmet",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/pumpkin_helmet.png",
+      "png512": "icons/512/cosmetic/pumpkin_helmet.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "viking_helmet",
+      "label": "Viking Helmet",
+      "category": "cosmetic",
+      "png32": "icons/32/cosmetic/viking_helmet.png",
+      "png512": "icons/512/cosmetic/viking_helmet.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "gold_coin",
+      "label": "Gold Coin",
+      "category": "currency",
+      "png32": "icons/32/currency/gold_coin.png",
+      "png512": "icons/512/currency/gold_coin.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "silver_coin",
+      "label": "Silver Coin",
+      "category": "currency",
+      "png32": "icons/32/currency/silver_coin.png",
+      "png512": "icons/512/currency/silver_coin.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "copper_coin",
+      "label": "Copper Coin",
+      "category": "currency",
+      "png32": "icons/32/currency/copper_coin.png",
+      "png512": "icons/512/currency/copper_coin.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "platinum_coin",
+      "label": "Platinum Coin",
+      "category": "currency",
+      "png32": "icons/32/currency/platinum_coin.png",
+      "png512": "icons/512/currency/platinum_coin.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "emerald_coin",
+      "label": "Emerald Coin",
+      "category": "currency",
+      "png32": "icons/32/currency/emerald_coin.png",
+      "png512": "icons/512/currency/emerald_coin.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "diamond_coin",
+      "label": "Diamond Coin",
+      "category": "currency",
+      "png32": "icons/32/currency/diamond_coin.png",
+      "png512": "icons/512/currency/diamond_coin.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ruby_coin",
+      "label": "Ruby Coin",
+      "category": "currency",
+      "png32": "icons/32/currency/ruby_coin.png",
+      "png512": "icons/512/currency/ruby_coin.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "blue_gem",
+      "label": "Blue Gem",
+      "category": "gems",
+      "png32": "icons/32/gems/blue_gem.png",
+      "png512": "icons/512/gems/blue_gem.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "green_gem",
+      "label": "Green Gem",
+      "category": "gems",
+      "png32": "icons/32/gems/green_gem.png",
+      "png512": "icons/512/gems/green_gem.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "purple_gem",
+      "label": "Purple Gem",
+      "category": "gems",
+      "png32": "icons/32/gems/purple_gem.png",
+      "png512": "icons/512/gems/purple_gem.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "red_gem",
+      "label": "Red Gem",
+      "category": "gems",
+      "png32": "icons/32/gems/red_gem.png",
+      "png512": "icons/512/gems/red_gem.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "rainbow_gem",
+      "label": "Rainbow Gem",
+      "category": "gems",
+      "png32": "icons/32/gems/rainbow_gem.png",
+      "png512": "icons/512/gems/rainbow_gem.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "crystal_cluster",
+      "label": "Crystal Cluster",
+      "category": "gems",
+      "png32": "icons/32/gems/crystal_cluster.png",
+      "png512": "icons/512/gems/crystal_cluster.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "energy_crystal",
+      "label": "Energy Crystal",
+      "category": "gems",
+      "png32": "icons/32/gems/energy_crystal.png",
+      "png512": "icons/512/gems/energy_crystal.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "bronze_helmet",
+      "label": "Bronze Helmet",
+      "category": "equipment",
+      "png32": "icons/32/equipment/bronze_helmet.png",
+      "png512": "icons/512/equipment/bronze_helmet.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "knight_helmet",
+      "label": "Knight Helmet",
+      "category": "equipment",
+      "png32": "icons/32/equipment/knight_helmet.png",
+      "png512": "icons/512/equipment/knight_helmet.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "wizard_hat",
+      "label": "Wizard Hat",
+      "category": "equipment",
+      "png32": "icons/32/equipment/wizard_hat.png",
+      "png512": "icons/512/equipment/wizard_hat.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "crown",
+      "label": "Crown",
+      "category": "equipment",
+      "png32": "icons/32/equipment/crown.png",
+      "png512": "icons/512/equipment/crown.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "angel_wings",
+      "label": "Angel Wings",
+      "category": "equipment",
+      "png32": "icons/32/equipment/angel_wings.png",
+      "png512": "icons/512/equipment/angel_wings.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "devil_wings",
+      "label": "Devil Wings",
+      "category": "equipment",
+      "png32": "icons/32/equipment/devil_wings.png",
+      "png512": "icons/512/equipment/devil_wings.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "backpack",
+      "label": "Backpack",
+      "category": "equipment",
+      "png32": "icons/32/equipment/backpack.png",
+      "png512": "icons/512/equipment/backpack.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "jetpack",
+      "label": "Jetpack",
+      "category": "equipment",
+      "png32": "icons/32/equipment/jetpack.png",
+      "png512": "icons/512/equipment/jetpack.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "wheat",
+      "label": "Wheat",
+      "category": "farming",
+      "png32": "icons/32/farming/wheat.png",
+      "png512": "icons/512/farming/wheat.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "carrot",
+      "label": "Carrot",
+      "category": "farming",
+      "png32": "icons/32/farming/carrot.png",
+      "png512": "icons/512/farming/carrot.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "potato",
+      "label": "Potato",
+      "category": "farming",
+      "png32": "icons/32/farming/potato.png",
+      "png512": "icons/512/farming/potato.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "tomato",
+      "label": "Tomato",
+      "category": "farming",
+      "png32": "icons/32/farming/tomato.png",
+      "png512": "icons/512/farming/tomato.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "pumpkin",
+      "label": "Pumpkin",
+      "category": "farming",
+      "png32": "icons/32/farming/pumpkin.png",
+      "png512": "icons/512/farming/pumpkin.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "corn",
+      "label": "Corn",
+      "category": "farming",
+      "png32": "icons/32/farming/corn.png",
+      "png512": "icons/512/farming/corn.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "cotton",
+      "label": "Cotton",
+      "category": "farming",
+      "png32": "icons/32/farming/cotton.png",
+      "png512": "icons/512/farming/cotton.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "watermelon",
+      "label": "Watermelon",
+      "category": "farming",
+      "png32": "icons/32/farming/watermelon.png",
+      "png512": "icons/512/farming/watermelon.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "blueberry",
+      "label": "Blueberry",
+      "category": "farming",
+      "png32": "icons/32/farming/blueberry.png",
+      "png512": "icons/512/farming/blueberry.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "apple",
+      "label": "Apple",
+      "category": "farming",
+      "png32": "icons/32/farming/apple.png",
+      "png512": "icons/512/farming/apple.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "hamburger",
+      "label": "Hamburger",
+      "category": "food",
+      "png32": "icons/32/food/hamburger.png",
+      "png512": "icons/512/food/hamburger.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "pizza",
+      "label": "Pizza",
+      "category": "food",
+      "png32": "icons/32/food/pizza.png",
+      "png512": "icons/512/food/pizza.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "cake",
+      "label": "Cake",
+      "category": "food",
+      "png32": "icons/32/food/cake.png",
+      "png512": "icons/512/food/cake.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "donut",
+      "label": "Donut",
+      "category": "food",
+      "png32": "icons/32/food/donut.png",
+      "png512": "icons/512/food/donut.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "food_apple",
+      "label": "Apple",
+      "category": "food",
+      "png32": "icons/32/food/food_apple.png",
+      "png512": "icons/512/food/food_apple.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "banana",
+      "label": "Banana",
+      "category": "food",
+      "png32": "icons/32/food/banana.png",
+      "png512": "icons/512/food/banana.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "fish",
+      "label": "Fish",
+      "category": "food",
+      "png32": "icons/32/food/fish.png",
+      "png512": "icons/512/food/fish.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "steak",
+      "label": "Steak",
+      "category": "food",
+      "png32": "icons/32/food/steak.png",
+      "png512": "icons/512/food/steak.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "health_potion",
+      "label": "Health Potion",
+      "category": "potions",
+      "png32": "icons/32/potions/health_potion.png",
+      "png512": "icons/512/potions/health_potion.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "mana_potion",
+      "label": "Mana Potion",
+      "category": "potions",
+      "png32": "icons/32/potions/mana_potion.png",
+      "png512": "icons/512/potions/mana_potion.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "speed_potion",
+      "label": "Speed Potion",
+      "category": "potions",
+      "png32": "icons/32/potions/speed_potion.png",
+      "png512": "icons/512/potions/speed_potion.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "luck_potion",
+      "label": "Luck Potion",
+      "category": "potions",
+      "png32": "icons/32/potions/luck_potion.png",
+      "png512": "icons/512/potions/luck_potion.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "mining_potion",
+      "label": "Mining Potion",
+      "category": "potions",
+      "png32": "icons/32/potions/mining_potion.png",
+      "png512": "icons/512/potions/mining_potion.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "farming_potion",
+      "label": "Farming Potion",
+      "category": "potions",
+      "png32": "icons/32/potions/farming_potion.png",
+      "png512": "icons/512/potions/farming_potion.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "wooden_chair",
+      "label": "Wooden Chair",
+      "category": "furniture",
+      "png32": "icons/32/furniture/wooden_chair.png",
+      "png512": "icons/512/furniture/wooden_chair.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "table",
+      "label": "Table",
+      "category": "furniture",
+      "png32": "icons/32/furniture/table.png",
+      "png512": "icons/512/furniture/table.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "chest",
+      "label": "Chest",
+      "category": "furniture",
+      "png32": "icons/32/furniture/chest.png",
+      "png512": "icons/512/furniture/chest.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "lamp",
+      "label": "Lamp",
+      "category": "furniture",
+      "png32": "icons/32/furniture/lamp.png",
+      "png512": "icons/512/furniture/lamp.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "fireplace",
+      "label": "Fireplace",
+      "category": "furniture",
+      "png32": "icons/32/furniture/fireplace.png",
+      "png512": "icons/512/furniture/fireplace.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "couch",
+      "label": "Couch",
+      "category": "furniture",
+      "png32": "icons/32/furniture/couch.png",
+      "png512": "icons/512/furniture/couch.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "bookshelf",
+      "label": "Bookshelf",
+      "category": "furniture",
+      "png32": "icons/32/furniture/bookshelf.png",
+      "png512": "icons/512/furniture/bookshelf.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "bed",
+      "label": "Bed",
+      "category": "furniture",
+      "png32": "icons/32/furniture/bed.png",
+      "png512": "icons/512/furniture/bed.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "key",
+      "label": "Key",
+      "category": "misc",
+      "png32": "icons/32/misc/key.png",
+      "png512": "icons/512/misc/key.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "treasure_chest",
+      "label": "Treasure Chest",
+      "category": "misc",
+      "png32": "icons/32/misc/treasure_chest.png",
+      "png512": "icons/512/misc/treasure_chest.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "scroll",
+      "label": "Scroll",
+      "category": "misc",
+      "png32": "icons/32/misc/scroll.png",
+      "png512": "icons/512/misc/scroll.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "map_icon",
+      "label": "Map",
+      "category": "misc",
+      "png32": "icons/32/misc/map_icon.png",
+      "png512": "icons/512/misc/map_icon.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "mail",
+      "label": "Mail",
+      "category": "misc",
+      "png32": "icons/32/misc/mail.png",
+      "png512": "icons/512/misc/mail.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "gift_box",
+      "label": "Gift Box",
+      "category": "misc",
+      "png32": "icons/32/misc/gift_box.png",
+      "png512": "icons/512/misc/gift_box.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "star",
+      "label": "Star",
+      "category": "misc",
+      "png32": "icons/32/misc/star.png",
+      "png512": "icons/512/misc/star.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "heart",
+      "label": "Heart",
+      "category": "misc",
+      "png32": "icons/32/misc/heart.png",
+      "png512": "icons/512/misc/heart.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "fire",
+      "label": "Fire",
+      "category": "misc",
+      "png32": "icons/32/misc/fire.png",
+      "png512": "icons/512/misc/fire.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ice",
+      "label": "Ice",
+      "category": "misc",
+      "png32": "icons/32/misc/ice.png",
+      "png512": "icons/512/misc/ice.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "skull",
+      "label": "Skull",
+      "category": "misc",
+      "png32": "icons/32/misc/skull.png",
+      "png512": "icons/512/misc/skull.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "lightning_bolt",
+      "label": "Lightning Bolt",
+      "category": "misc",
+      "png32": "icons/32/misc/lightning_bolt.png",
+      "png512": "icons/512/misc/lightning_bolt.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "bush",
+      "label": "Bush",
+      "category": "nature",
+      "png32": "icons/32/nature/bush.png",
+      "png512": "icons/512/nature/bush.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "flower",
+      "label": "Flower",
+      "category": "nature",
+      "png32": "icons/32/nature/flower.png",
+      "png512": "icons/512/nature/flower.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "rose",
+      "label": "Rose",
+      "category": "nature",
+      "png32": "icons/32/nature/rose.png",
+      "png512": "icons/512/nature/rose.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "tree_sapling",
+      "label": "Tree Sapling",
+      "category": "nature",
+      "png32": "icons/32/nature/tree_sapling.png",
+      "png512": "icons/512/nature/tree_sapling.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "palm_tree",
+      "label": "Palm Tree",
+      "category": "nature",
+      "png32": "icons/32/nature/palm_tree.png",
+      "png512": "icons/512/nature/palm_tree.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "mushroom",
+      "label": "Mushroom",
+      "category": "nature",
+      "png32": "icons/32/nature/mushroom.png",
+      "png512": "icons/512/nature/mushroom.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "cactus",
+      "label": "Cactus",
+      "category": "nature",
+      "png32": "icons/32/nature/cactus.png",
+      "png512": "icons/512/nature/cactus.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "bamboo",
+      "label": "Bamboo",
+      "category": "nature",
+      "png32": "icons/32/nature/bamboo.png",
+      "png512": "icons/512/nature/bamboo.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "dirt",
+      "label": "Dirt",
+      "category": "resources",
+      "png32": "icons/32/resources/dirt.png",
+      "png512": "icons/512/resources/dirt.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "stone",
+      "label": "Stone",
+      "category": "resources",
+      "png32": "icons/32/resources/stone.png",
+      "png512": "icons/512/resources/stone.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "coal",
+      "label": "Coal",
+      "category": "resources",
+      "png32": "icons/32/resources/coal.png",
+      "png512": "icons/512/resources/coal.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "iron_ore",
+      "label": "Iron Ore",
+      "category": "resources",
+      "png32": "icons/32/resources/iron_ore.png",
+      "png512": "icons/512/resources/iron_ore.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "gold_ore",
+      "label": "Gold Ore",
+      "category": "resources",
+      "png32": "icons/32/resources/gold_ore.png",
+      "png512": "icons/512/resources/gold_ore.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "diamond_ore",
+      "label": "Diamond Ore",
+      "category": "resources",
+      "png32": "icons/32/resources/diamond_ore.png",
+      "png512": "icons/512/resources/diamond_ore.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "emerald_ore",
+      "label": "Emerald Ore",
+      "category": "resources",
+      "png32": "icons/32/resources/emerald_ore.png",
+      "png512": "icons/512/resources/emerald_ore.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ruby_ore",
+      "label": "Ruby Ore",
+      "category": "resources",
+      "png32": "icons/32/resources/ruby_ore.png",
+      "png512": "icons/512/resources/ruby_ore.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "obsidian",
+      "label": "Obsidian",
+      "category": "resources",
+      "png32": "icons/32/resources/obsidian.png",
+      "png512": "icons/512/resources/obsidian.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "crystal_ore",
+      "label": "Crystal Ore",
+      "category": "resources",
+      "png32": "icons/32/resources/crystal_ore.png",
+      "png512": "icons/512/resources/crystal_ore.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "wooden_pickaxe",
+      "label": "Wooden Pickaxe",
+      "category": "tools",
+      "png32": "icons/32/tools/wooden_pickaxe.png",
+      "png512": "icons/512/tools/wooden_pickaxe.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "stone_pickaxe",
+      "label": "Stone Pickaxe",
+      "category": "tools",
+      "png32": "icons/32/tools/stone_pickaxe.png",
+      "png512": "icons/512/tools/stone_pickaxe.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "iron_pickaxe",
+      "label": "Iron Pickaxe",
+      "category": "tools",
+      "png32": "icons/32/tools/iron_pickaxe.png",
+      "png512": "icons/512/tools/iron_pickaxe.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "golden_pickaxe",
+      "label": "Golden Pickaxe",
+      "category": "tools",
+      "png32": "icons/32/tools/golden_pickaxe.png",
+      "png512": "icons/512/tools/golden_pickaxe.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "diamond_pickaxe",
+      "label": "Diamond Pickaxe",
+      "category": "tools",
+      "png32": "icons/32/tools/diamond_pickaxe.png",
+      "png512": "icons/512/tools/diamond_pickaxe.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ruby_pickaxe",
+      "label": "Ruby Pickaxe",
+      "category": "tools",
+      "png32": "icons/32/tools/ruby_pickaxe.png",
+      "png512": "icons/512/tools/ruby_pickaxe.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "mythic_pickaxe",
+      "label": "Mythic Pickaxe",
+      "category": "tools",
+      "png32": "icons/32/tools/mythic_pickaxe.png",
+      "png512": "icons/512/tools/mythic_pickaxe.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "wooden_axe",
+      "label": "Wooden Axe",
+      "category": "tools",
+      "png32": "icons/32/tools/wooden_axe.png",
+      "png512": "icons/512/tools/wooden_axe.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "battle_axe",
+      "label": "Battle Axe",
+      "category": "tools",
+      "png32": "icons/32/tools/battle_axe.png",
+      "png512": "icons/512/tools/battle_axe.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "chainsaw",
+      "label": "Chainsaw",
+      "category": "tools",
+      "png32": "icons/32/tools/chainsaw.png",
+      "png512": "icons/512/tools/chainsaw.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "magic_wand",
+      "label": "Magic Wand",
+      "category": "tools",
+      "png32": "icons/32/tools/magic_wand.png",
+      "png512": "icons/512/tools/magic_wand.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "fishing_rod",
+      "label": "Fishing Rod",
+      "category": "tools",
+      "png32": "icons/32/tools/fishing_rod.png",
+      "png512": "icons/512/tools/fishing_rod.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "hammer",
+      "label": "Hammer",
+      "category": "tools",
+      "png32": "icons/32/tools/hammer.png",
+      "png512": "icons/512/tools/hammer.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "wrench",
+      "label": "Wrench",
+      "category": "tools",
+      "png32": "icons/32/tools/wrench.png",
+      "png512": "icons/512/tools/wrench.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 320,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_inventory",
+      "label": "Inventory",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_inventory.png",
+      "png512": "icons/512/ui/ui_inventory.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_backpack",
+      "label": "Backpack",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_backpack.png",
+      "png512": "icons/512/ui/ui_backpack.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_crafting",
+      "label": "Crafting",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_crafting.png",
+      "png512": "icons/512/ui/ui_crafting.png",
+      "atlasRect": {
+        "x": 64,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_settings",
+      "label": "Settings",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_settings.png",
+      "png512": "icons/512/ui/ui_settings.png",
+      "atlasRect": {
+        "x": 96,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_friends",
+      "label": "Friends",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_friends.png",
+      "png512": "icons/512/ui/ui_friends.png",
+      "atlasRect": {
+        "x": 128,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_mail",
+      "label": "Mail",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_mail.png",
+      "png512": "icons/512/ui/ui_mail.png",
+      "atlasRect": {
+        "x": 160,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_quest",
+      "label": "Quest",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_quest.png",
+      "png512": "icons/512/ui/ui_quest.png",
+      "atlasRect": {
+        "x": 192,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_shop",
+      "label": "Shop",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_shop.png",
+      "png512": "icons/512/ui/ui_shop.png",
+      "atlasRect": {
+        "x": 224,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_currency",
+      "label": "Currency",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_currency.png",
+      "png512": "icons/512/ui/ui_currency.png",
+      "atlasRect": {
+        "x": 256,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_skills",
+      "label": "Skills",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_skills.png",
+      "png512": "icons/512/ui/ui_skills.png",
+      "atlasRect": {
+        "x": 288,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_pets",
+      "label": "Pets",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_pets.png",
+      "png512": "icons/512/ui/ui_pets.png",
+      "atlasRect": {
+        "x": 320,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_trading",
+      "label": "Trading",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_trading.png",
+      "png512": "icons/512/ui/ui_trading.png",
+      "atlasRect": {
+        "x": 352,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_market",
+      "label": "Market",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_market.png",
+      "png512": "icons/512/ui/ui_market.png",
+      "atlasRect": {
+        "x": 384,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_auction",
+      "label": "Auction",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_auction.png",
+      "png512": "icons/512/ui/ui_auction.png",
+      "atlasRect": {
+        "x": 416,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_teleport",
+      "label": "Teleport",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_teleport.png",
+      "png512": "icons/512/ui/ui_teleport.png",
+      "atlasRect": {
+        "x": 448,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_home",
+      "label": "Home",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_home.png",
+      "png512": "icons/512/ui/ui_home.png",
+      "atlasRect": {
+        "x": 480,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_build",
+      "label": "Build",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_build.png",
+      "png512": "icons/512/ui/ui_build.png",
+      "atlasRect": {
+        "x": 0,
+        "y": 384,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    },
+    {
+      "key": "ui_destroy",
+      "label": "Destroy",
+      "category": "ui",
+      "png32": "icons/32/ui/ui_destroy.png",
+      "png512": "icons/512/ui/ui_destroy.png",
+      "atlasRect": {
+        "x": 32,
+        "y": 384,
+        "w": 32,
+        "h": 32
+      },
+      "tileable": false
+    }
+  ]
+}
