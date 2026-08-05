@@ -151,6 +151,15 @@ PALETTE_BASE = {
     "cloth_green": (86, 172, 104),
     "cloth_purple": (146, 92, 208),
     "glass": (188, 226, 240),
+    # materials the block set needs that the item palette never called for
+    "rust": (160, 88, 52),
+    "granite": (176, 140, 136),
+    "basalt": (78, 78, 94),
+    "limestone": (222, 214, 190),
+    "coral": (250, 132, 122),
+    "sponge": (238, 206, 96),
+    "honey": (242, 172, 52),
+    "void": (36, 30, 58),
 }
 
 PALETTE = {name: make_ramp(rgb) for name, rgb in PALETTE_BASE.items()}
@@ -161,7 +170,10 @@ PALETTE["obsidian"][OUTLINE] = (28, 22, 44)
 PALETTE["coal"][OUTLINE] = (26, 26, 38)
 PALETTE["ink"][OUTLINE] = (24, 22, 38)
 PALETTE["night"][OUTLINE] = (26, 24, 42)
-for _pale in ("white", "marble", "platinum", "cloth", "bone", "glass", "ice", "cream"):
+PALETTE["void"][OUTLINE] = (18, 15, 32)
+PALETTE["basalt"][OUTLINE] = (28, 28, 42)
+for _pale in ("white", "marble", "platinum", "cloth", "bone", "glass", "ice",
+              "cream", "limestone"):
     PALETTE[_pale][OUTLINE] = _mix(PALETTE[_pale][OUTLINE], INDIGO, 0.35)
 
 

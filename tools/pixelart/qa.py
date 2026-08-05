@@ -19,7 +19,7 @@ for i, it in enumerate(items):
     if (i // COLS + i % COLS) % 2 == 0:
         d.rectangle([x, y, x + cw - 1, y + ch - 1], fill=(226, 230, 240, 255))
     ico = render(it)
-    if it.get("bleed"):
+    if True:   # every sprite is a tile now
         tiled = Image.new("RGBA", (64, 64))
         for ty in (0, 32):
             for tx in (0, 32):
